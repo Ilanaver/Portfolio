@@ -137,7 +137,130 @@
           "nombre": "pytest"
         }
       ],
-      "ultima_actividad": "2026-11"
+      "ultima_actividad": "2026-12"
+    },
+    {
+      "bitacora": [],
+      "clave": "priv-707ce47d",
+      "descripcion": {
+        "en": "Bot that detects when River Plate announces ticket sales, sends a Telegram alert and adds the sale day to Google Calendar.",
+        "es": "Bot que detecta cuándo River anuncia la venta de entradas, avisa por Telegram y agenda el día de la venta en Google Calendar."
+      },
+      "destacado": false,
+      "es_privado": true,
+      "estado": "activo",
+      "fecha_fin": null,
+      "fecha_inicio": "2026-08-13",
+      "hitos": {
+        "en": [
+          {
+            "fecha": "2026-12-02",
+            "texto": "An alert went undetected for 10 hours → GitHub was cutting the cron to 2 of 30 daily runs → a pg_cron job in Supabase triggers the check through the API.",
+            "tipo": "arreglo"
+          },
+          {
+            "fecha": "2026-10-14",
+            "texto": "Duplicate Telegram alerts → retrying after a ReadTimeout resent a message that had already arrived → no retry in that case.",
+            "tipo": "arreglo"
+          },
+          {
+            "fecha": "2026-09-17",
+            "texto": "Guests on the calendar event, with an email invitation.",
+            "tipo": "hito"
+          },
+          {
+            "fecha": "2026-08-13",
+            "texto": "False \"news edited\" alerts → a network error left the body empty and its hash no longer matched → an empty body no longer counts as a change.",
+            "tipo": "arreglo"
+          },
+          {
+            "fecha": "2026-08-13",
+            "texto": "First version: two triggers (news and ticket sales), duplicate control, Telegram alert and Google Calendar event.",
+            "tipo": "hito"
+          }
+        ],
+        "es": [
+          {
+            "fecha": "2026-12-02",
+            "texto": "Un aviso quedó 10 h sin detectar → GitHub recortaba el cron a 2 de 30 corridas diarias → un job de pg_cron en Supabase dispara el chequeo por la API.",
+            "tipo": "arreglo"
+          },
+          {
+            "fecha": "2026-10-14",
+            "texto": "Avisos de Telegram repetidos → el reintento ante un ReadTimeout reenviaba un mensaje que ya había llegado → sin reintento en ese caso.",
+            "tipo": "arreglo"
+          },
+          {
+            "fecha": "2026-09-17",
+            "texto": "Invitados en el evento del calendario, con mail de invitación.",
+            "tipo": "hito"
+          },
+          {
+            "fecha": "2026-08-13",
+            "texto": "Falsos avisos de \"noticia modificada\" → una falla de red dejaba el cuerpo vacío y su hash no coincidía → un cuerpo vacío ya no cuenta como cambio.",
+            "tipo": "arreglo"
+          },
+          {
+            "fecha": "2026-08-13",
+            "texto": "Primera versión: dos disparadores (noticias y ventas), control de duplicados, aviso por Telegram y evento en Google Calendar.",
+            "tipo": "hito"
+          }
+        ]
+      },
+      "idea_original": {
+        "en": "A bot that alerts me as soon as River announces ticket sales for a match, so I don't miss the sale.",
+        "es": "Un bot que me avise apenas River anuncie la venta de entradas de un partido, para no perderme la venta."
+      },
+      "imagen": null,
+      "links": {
+        "demo": null,
+        "otros": [],
+        "repo": null
+      },
+      "nombre": {
+        "en": "Rivot",
+        "es": "Rivot"
+      },
+      "origen": "repo",
+      "resultado": {
+        "en": "It watches two independent sources from the club's public API, ticket news and scheduled sales, because neither always comes first (one sale opened 56 hours before its news post). Both go through the same duplicate check; the alert goes out on Telegram and the event is created in Google Calendar. It is built not to fail silently: error alerts, a weekly heartbeat and a fallback when the LLM doesn't respond.",
+        "es": "Mira dos fuentes independientes de la API pública del club, las noticias de entradas y las ventas programadas, porque ninguna llega siempre primero (una venta abrió 56 horas antes que su noticia). Las dos pasan por el mismo control de duplicados; el aviso sale por Telegram y el evento se crea en Google Calendar. Está pensado para no fallar en silencio: alertas ante errores, latido semanal y respaldo si el LLM no responde."
+      },
+      "servicios": [
+        {
+          "categoria": "automatizacion",
+          "nombre": "GitHub Actions"
+        },
+        {
+          "categoria": "datos",
+          "nombre": "Supabase"
+        },
+        {
+          "categoria": "mensajeria",
+          "nombre": "Telegram"
+        },
+        {
+          "categoria": "automatizacion",
+          "nombre": "Make.com"
+        },
+        {
+          "categoria": null,
+          "nombre": "Google Calendar"
+        },
+        {
+          "categoria": "ia",
+          "nombre": "Anthropic API"
+        }
+      ],
+      "slug": "rivot",
+      "slugs_anteriores": [],
+      "tecnologias": [
+        {
+          "categoria": "lenguaje",
+          "nombre": "Python"
+        }
+      ],
+      "ultima_actividad": "2026-12"
     },
     {
       "bitacora": [],
@@ -437,119 +560,6 @@
         {
           "categoria": null,
           "nombre": "pytest"
-        }
-      ],
-      "ultima_actividad": "2026-11"
-    },
-    {
-      "bitacora": [],
-      "clave": "priv-707ce47d",
-      "descripcion": {
-        "en": "Bot that detects when River Plate announces ticket sales, sends a Telegram alert and adds the sale day to Google Calendar.",
-        "es": "Bot que detecta cuándo River anuncia la venta de entradas, avisa por Telegram y agenda el día de la venta en Google Calendar."
-      },
-      "destacado": false,
-      "es_privado": true,
-      "estado": "activo",
-      "fecha_fin": null,
-      "fecha_inicio": "2026-08-13",
-      "hitos": {
-        "en": [
-          {
-            "fecha": "2026-10-14",
-            "texto": "Duplicate Telegram alerts → retrying after a ReadTimeout resent a message that had already arrived → no retry in that case.",
-            "tipo": "arreglo"
-          },
-          {
-            "fecha": "2026-09-17",
-            "texto": "Guests on the calendar event, with an email invitation.",
-            "tipo": "hito"
-          },
-          {
-            "fecha": "2026-08-13",
-            "texto": "False \"news edited\" alerts → a network error left the body empty and its hash no longer matched → an empty body no longer counts as a change.",
-            "tipo": "arreglo"
-          },
-          {
-            "fecha": "2026-08-13",
-            "texto": "First version: two triggers (news and ticket sales), duplicate control, Telegram alert and Google Calendar event.",
-            "tipo": "hito"
-          }
-        ],
-        "es": [
-          {
-            "fecha": "2026-10-14",
-            "texto": "Avisos de Telegram repetidos → el reintento ante un ReadTimeout reenviaba un mensaje que ya había llegado → sin reintento en ese caso.",
-            "tipo": "arreglo"
-          },
-          {
-            "fecha": "2026-09-17",
-            "texto": "Invitados en el evento del calendario, con mail de invitación.",
-            "tipo": "hito"
-          },
-          {
-            "fecha": "2026-08-13",
-            "texto": "Falsos avisos de \"noticia modificada\" → una falla de red dejaba el cuerpo vacío y su hash no coincidía → un cuerpo vacío ya no cuenta como cambio.",
-            "tipo": "arreglo"
-          },
-          {
-            "fecha": "2026-08-13",
-            "texto": "Primera versión: dos disparadores (noticias y ventas), control de duplicados, aviso por Telegram y evento en Google Calendar.",
-            "tipo": "hito"
-          }
-        ]
-      },
-      "idea_original": {
-        "en": "A bot that alerts me as soon as River announces ticket sales for a match, so I don't miss the sale.",
-        "es": "Un bot que me avise apenas River anuncie la venta de entradas de un partido, para no perderme la venta."
-      },
-      "imagen": null,
-      "links": {
-        "demo": null,
-        "otros": [],
-        "repo": null
-      },
-      "nombre": {
-        "en": "Rivot",
-        "es": "Rivot"
-      },
-      "origen": "repo",
-      "resultado": {
-        "en": "It watches two independent sources from the club's public API, ticket news and scheduled sales, because neither always comes first (one sale opened 56 hours before its news post). Both go through the same duplicate check; the alert goes out on Telegram and the event is created in Google Calendar. It is built not to fail silently: error alerts, a weekly heartbeat and a fallback when the LLM doesn't respond.",
-        "es": "Mira dos fuentes independientes de la API pública del club, las noticias de entradas y las ventas programadas, porque ninguna llega siempre primero (una venta abrió 56 horas antes que su noticia). Las dos pasan por el mismo control de duplicados; el aviso sale por Telegram y el evento se crea en Google Calendar. Está pensado para no fallar en silencio: alertas ante errores, latido semanal y respaldo si el LLM no responde."
-      },
-      "servicios": [
-        {
-          "categoria": "automatizacion",
-          "nombre": "GitHub Actions"
-        },
-        {
-          "categoria": "datos",
-          "nombre": "Supabase"
-        },
-        {
-          "categoria": "mensajeria",
-          "nombre": "Telegram"
-        },
-        {
-          "categoria": "automatizacion",
-          "nombre": "Make.com"
-        },
-        {
-          "categoria": null,
-          "nombre": "Google Calendar"
-        },
-        {
-          "categoria": "ia",
-          "nombre": "Anthropic API"
-        }
-      ],
-      "slug": "rivot",
-      "slugs_anteriores": [],
-      "tecnologias": [
-        {
-          "categoria": "lenguaje",
-          "nombre": "Python"
         }
       ],
       "ultima_actividad": "2026-11"
