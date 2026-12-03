@@ -312,6 +312,14 @@
       "bitacora": [
         {
           "fecha": "2026-12-03",
+          "titulo": "LinkedIn en el encabezado y en el CV impreso"
+        },
+        {
+          "fecha": "2026-12-03",
+          "titulo": "Capturas de tres proyectos publicadas y log del commit del bot sin nombres de archivos"
+        },
+        {
+          "fecha": "2026-12-03",
           "titulo": "Contacto en el encabezado, estudios del CV y botón \"Ver página\""
         },
         {
@@ -341,14 +349,6 @@
         {
           "fecha": "2026-11-18",
           "titulo": "Checkpoint 2 aprobado y hito de la actualización automática"
-        },
-        {
-          "fecha": "2026-11-18",
-          "titulo": "Pruebas de la Fase 2 en GitHub: datos, capturas, CV, alertas y links"
-        },
-        {
-          "fecha": "2026-11-18",
-          "titulo": "Primera corrida automática publicada y test aislado del resumen de Actions"
         }
       ],
       "clave": "pub-1ddb2727",
