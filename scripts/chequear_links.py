@@ -2,7 +2,7 @@
 
 - Links: demo, repo y otros de cada proyecto; GitHub y LinkedIn del perfil.
 - GET con timeout de 15 s y 2 reintentos (errores de red, timeout, 5xx).
-- 403/429 (bloqueo a bots) → lista aparte "no verificables", no cuentan como caídos.
+- 403/429/999 (bloqueo a bots) → lista aparte "no verificables", no cuentan como caídos.
 - Issue `Links caídos` (etiqueta alerta-links) + Telegram al abrirse o cambiar; se cierra solo cuando todo
   responde. Público por URL; privado como `priv-1a2b3c4d — link_caido (link demo — HTTP 404)`.
 
@@ -26,7 +26,8 @@ from portfolio.identidad import REDACTOR, imprimir, instalar_gancho_de_excepcion
 TIEMPO_ESPERA = 15
 REINTENTOS = 2
 ESPERA_ENTRE_REINTENTOS = 3
-CODIGOS_NO_VERIFICABLES = (403, 429)
+# 999: LinkedIn y otros sitios contestan así a los bots; no quiere decir que el link esté caído.
+CODIGOS_NO_VERIFICABLES = (403, 429, 999)
 ENCABEZADOS = {"User-Agent": "Mozilla/5.0 (compatible; portfolio-chequear-links)"}
 
 

@@ -86,3 +86,8 @@ def test_timeout_agotado():
 def test_cierre_con_no_verificables():
     texto = chequear_links.cierre_del_issue([{"clave": "pub-1", "nombre": "X — https://x.test", "tipo": "link_caido", "detalle": "link demo — HTTP 429"}])
     assert "No verificables" in texto and "https://x.test" in texto and "HTTP 429" in texto
+
+
+def test_999_de_linkedin_es_no_verificable():
+    sesion = Sesion({"https://www.linkedin.com/in/alguien": [999]})
+    assert chequear_links.consultar("https://www.linkedin.com/in/alguien", sesion, lambda s: None) == ("no_verificable", "HTTP 999")

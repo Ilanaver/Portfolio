@@ -5,6 +5,17 @@ El título de cada entrada es PÚBLICO (aparece en el portfolio en español); el
 
 ---
 
+## 03/12/2026 — LinkedIn en el encabezado y en el CV impreso
+
+**Cambios**
+- `config/perfil.yml` → `perfil.json`: `contacto.linkedin` con la URL de Ilán. El encabezado ya lo mostraba cuando
+  existe (al lado del correo y de GitHub; en el CV impreso, con la URL visible).
+- `chequear_links.py`: el HTTP 999 pasa a "no verificable", como 403/429. LinkedIn contesta así a los bots
+  (probado: 999), y sin esto el chequeo semanal lo habría marcado como caído y abierto un issue. Test nuevo.
+  `pytest`: 138 OK.
+
+---
+
 ## 03/12/2026 — Capturas de tres proyectos publicadas y log del commit del bot sin nombres de archivos
 
 **Cambios**
