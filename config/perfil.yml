@@ -36,6 +36,23 @@ estudios:
     detalle:
       es: 1er año, en curso
       en: 1st year, in progress
+  # Mismos nombres, fechas y redacción que el CV en PDF de cada idioma (config/cv/).
+  - titulo:
+      es: Tech Track
+      en: Tech Track
+    institucion: Aardvark Israel
+    inicio: "2025"
+    fin: "2025"
+    detalle:
+      es: Tel Aviv y Jerusalén, Israel
+      en: Tel Aviv & Jerusalem, Israel
+  - titulo:
+      es: Bachiller Técnico — orientación Informática
+      en: Technical Secondary Diploma — Computer Science
+    institucion: ORT Argentina
+    inicio: "2020"
+    fin: "2024"
+    detalle: null
 
 contacto:
   email: ilan@averbuch.com.ar

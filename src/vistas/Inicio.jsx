@@ -5,7 +5,6 @@ import ListaProyectos from '../componentes/ListaProyectos.jsx'
 import ProblemasResueltos, { arreglosDe } from '../componentes/ProblemasResueltos.jsx'
 import Estudios from '../componentes/Estudios.jsx'
 import Stack from '../componentes/Stack.jsx'
-import Contacto from '../componentes/Contacto.jsx'
 
 export default function Inicio({ perfil, proyectos }) {
   const { idioma } = useIdioma()
@@ -16,10 +15,9 @@ export default function Inicio({ perfil, proyectos }) {
       <main id="contenido" className="contenido-inicio flex flex-col">
         <SobreMi perfil={perfil} />
         <ListaProyectos proyectos={proyectos} />
-        <ProblemasResueltos proyectos={proyectos} />
         <Estudios perfil={perfil} />
+        <ProblemasResueltos proyectos={proyectos} />
         <Stack proyectos={proyectos} />
-        <Contacto perfil={perfil} />
       </main>
     </div>
   )

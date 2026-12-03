@@ -7,7 +7,6 @@ const ANCLAS = {
   problemas: { es: 'problemas', en: 'problems' },
   estudios: { es: 'estudios', en: 'education' },
   stack: { es: 'stack', en: 'stack' },
-  contacto: { es: 'contacto', en: 'contact' },
 }
 
 export function anclaDe(seccion, idioma) {

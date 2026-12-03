@@ -20,7 +20,8 @@ export function LinksProyecto({ proyecto, className = '' }) {
   const { t } = useIdioma()
   const enlaces = []
   if (proyecto.links.demo) {
-    enlaces.push({ clave: 'demo', url: proyecto.links.demo, texto: <>{t('ficha.demo')}</> })
+    const clave = proyecto.links.tipo_demo === 'sitio' ? 'ficha.sitio' : 'ficha.demo'
+    enlaces.push({ clave: 'demo', url: proyecto.links.demo, texto: <>{t(clave)}</> })
   }
   if (proyecto.links.repo) {
     enlaces.push({ clave: 'repo', url: proyecto.links.repo, texto: <>{t('ficha.repo')}</> })
@@ -48,8 +49,8 @@ export function LinksProyecto({ proyecto, className = '' }) {
 
 function FilaFicha({ rotulo, children }) {
   return (
-    <div className="grid grid-cols-[9rem_1fr] gap-x-3 gap-y-1 border-t border-linea py-2 max-sm:grid-cols-1">
-      <dt className="rotulo pt-0.5">{rotulo}</dt>
+    <div className="grid grid-cols-[9rem_1fr] items-baseline gap-x-3 gap-y-1 border-t border-linea py-2 max-sm:grid-cols-1">
+      <dt className="rotulo">{rotulo}</dt>
       <dd className="m-0 min-w-0">{children}</dd>
     </div>
   )

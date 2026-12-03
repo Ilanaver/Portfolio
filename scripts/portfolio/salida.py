@@ -80,7 +80,7 @@ def links_de_salida(links, url_repo, es_privado):
     otros = []
     for link in links["otros"]:
         otros.append({"texto": {"es": link["texto"]["es"], "en": link["texto"]["en"]}, "url": link["url"]})
-    return {"demo": links["demo"], "repo": repo, "otros": otros}
+    return {"demo": links["demo"], "tipo_demo": links.get("tipo_demo", "demo"), "repo": repo, "otros": otros}
 
 
 def hitos_de_salida(hitos):

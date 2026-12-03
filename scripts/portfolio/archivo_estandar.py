@@ -396,7 +396,12 @@ def leer_archivo_estandar(texto, contexto):
         "destacado": bool(datos.get("destacado", False)),
         "tecnologias": list(datos["tecnologias"]),
         "servicios": list(datos.get("servicios") or []),
-        "links": {"demo": links.get("demo"), "repo": repo_link, "otros": links_otros(links.get("otros"))},
+        "links": {
+            "demo": links.get("demo"),
+            "tipo_demo": links.get("tipo_demo", "demo"),
+            "repo": repo_link,
+            "otros": links_otros(links.get("otros")),
+        },
         "captura_auto": captura_auto_efectiva(datos, es_privado),
         "imagen": imagen_normalizada(datos.get("imagen")),
         "bitacora": bitacora_normalizada(datos),

@@ -38,6 +38,11 @@
       "type": "string",
       "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?$"
     },
+    "fecha_estudio": {
+      "description": "AAAA, AAAA-MM o AAAA-MM-DD (los estudios pueden ir solo con el año, como en el CV)",
+      "type": "string",
+      "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"
+    },
     "dia": {
       "type": "string",
       "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
@@ -168,6 +173,7 @@
           "required": ["demo", "repo", "otros"],
           "properties": {
             "demo": { "$ref": "#/$defs/url_https_o_null" },
+            "tipo_demo": { "enum": ["demo", "sitio"] },
             "repo": { "$ref": "#/$defs/url_https_o_null" },
             "otros": { "type": "array", "items": { "$ref": "#/$defs/link_otro" }, "maxItems": 3 }
           }
@@ -234,8 +240,8 @@
       "properties": {
         "titulo": { "$ref": "#/$defs/texto_es_en" },
         "institucion": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "inicio": { "$ref": "#/$defs/fecha" },
-        "fin": { "oneOf": [{ "$ref": "#/$defs/fecha" }, { "type": "null" }] },
+        "inicio": { "$ref": "#/$defs/fecha_estudio" },
+        "fin": { "oneOf": [{ "$ref": "#/$defs/fecha_estudio" }, { "type": "null" }] },
         "detalle": { "oneOf": [{ "$ref": "#/$defs/texto_es_en" }, { "type": "null" }] }
       }
     },

@@ -44,6 +44,7 @@ servicios: []
 links:
   # demo: solo https://. Si es pública, se usa para la captura automática.
   demo: null
+  # tipo_demo: demo (default, botón "Ver demo") o sitio ("Ver página": cuando el link es la página real).
   # repo: auto = link al repo SOLO si es público (en privados se fuerza null).
   repo: auto
   # otros: máximo 3, solo https://

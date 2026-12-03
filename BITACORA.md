@@ -5,6 +5,29 @@ El título de cada entrada es PÚBLICO (aparece en el portfolio en español); el
 
 ---
 
+## 03/12/2026 — Contacto en el encabezado, estudios del CV y botón "Ver página"
+
+**Cambios**
+- CV: el botón descarga `CV-Ilan-Averbuch.pdf` (ES) e `Ilan-Averbuch-CV.pdf` (EN); el nombre sale de i18n.
+- Encabezado: el link de correo muestra la dirección. LinkedIn ya está soportado y aparece cuando
+  `contacto.linkedin` tenga la URL (hoy está en `null`).
+- Inicio: se quitó la sección Contacto del final (y su link en la navegación); Estudios pasa antes que
+  "Problemas que resolví".
+- Estudios (`config/perfil.yml`): suma el programa en Israel y la secundaria con la redacción y las fechas del CV
+  de cada idioma. Los estudios aceptan fechas de solo año (`AAAA`); se muestran como en el CV: institución,
+  título y período (un solo año si empieza y termina igual).
+- Etiquetas: en escritorio los filtros van un grupo por renglón con el rótulo en columna fija; en la ficha, rótulo
+  y primera línea alineados por la línea de base.
+- `links.tipo_demo` (`demo` | `sitio`, opcional) en `PORTFOLIO.md`, plantilla, esquemas, parser y salida:
+  con `sitio` el botón dice "Ver página" / "View site". En la página de un proyecto con link, la imagen de
+  portada abre ese link.
+- Tests nuevos (tipo_demo y estudios con solo año). `pytest`: 137 OK. Vista previa local en 1280 px y 375 px.
+
+**Pendiente**
+- Fichas y capturas nuevas de tres proyectos privados, preparadas sin push hasta la revisión de Ilán.
+
+---
+
 ## 20/11/2026 — El botón de CV descarga el CV propio de Ilán en cada idioma
 
 **Cambios**

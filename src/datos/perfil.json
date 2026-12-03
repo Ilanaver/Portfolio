@@ -21,6 +21,29 @@
         "en": "AI Engineering",
         "es": "Ingeniería en Inteligencia Artificial"
       }
+    },
+    {
+      "detalle": {
+        "en": "Tel Aviv & Jerusalem, Israel",
+        "es": "Tel Aviv y Jerusalén, Israel"
+      },
+      "fin": "2025",
+      "inicio": "2025",
+      "institucion": "Aardvark Israel",
+      "titulo": {
+        "en": "Tech Track",
+        "es": "Tech Track"
+      }
+    },
+    {
+      "detalle": null,
+      "fin": "2024",
+      "inicio": "2020",
+      "institucion": "ORT Argentina",
+      "titulo": {
+        "en": "Technical Secondary Diploma — Computer Science",
+        "es": "Bachiller Técnico — orientación Informática"
+      }
     }
   ],
   "nombre": "Ilán Averbuch",

@@ -19,15 +19,19 @@ function Chip({ activo, onClick, children }) {
 
 function Grupo({ rotulo, children }) {
   return (
-    <div role="group" aria-label={rotulo} className="flex shrink-0 items-center gap-1.5">
-      <span className="rotulo shrink-0 pr-1">{rotulo}</span>
-      {children}
+    <div
+      role="group"
+      aria-label={rotulo}
+      className="flex shrink-0 items-center gap-1.5 md:grid md:grid-cols-[9rem_1fr] md:items-baseline md:gap-x-3"
+    >
+      <span className="rotulo shrink-0 pr-1 md:pr-0">{rotulo}</span>
+      <div className="flex items-center gap-1.5 md:flex-wrap">{children}</div>
     </div>
   )
 }
 
 // Barra de filtros: estado + etiquetas por categoría (selección múltiple). En celular: barra fija con
-// scroll horizontal; en escritorio los chips se acomodan en varias líneas.
+// scroll horizontal; en escritorio, un renglón por grupo con el rótulo en columna fija.
 export default function Filtros({ estados, grupos, filtros, cambiarFiltros, cantidad }) {
   const { t } = useIdioma()
   const hayFiltros = filtros.estados.length > 0 || filtros.etiquetas.length > 0
@@ -46,7 +50,7 @@ export default function Filtros({ estados, grupos, filtros, cambiarFiltros, cant
       aria-label={t('filtros.titulo')}
       className="filtros z-20 -mx-4 mb-5 border-y border-linea bg-papel px-4 py-2 max-md:sticky max-md:top-0"
     >
-      <div className="scroll-horizontal flex gap-4 pb-1 md:flex-wrap md:gap-y-2 md:overflow-visible">
+      <div className="scroll-horizontal flex gap-4 pb-1 md:flex-col md:gap-y-2 md:overflow-visible">
         <Grupo rotulo={t('filtros.estado')}>
           {estados.map((estado) => (
             <Chip key={estado} activo={filtros.estados.includes(estado)} onClick={() => alternarEstado(estado)}>

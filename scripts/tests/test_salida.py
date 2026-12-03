@@ -190,3 +190,22 @@ def test_limpiar_imagenes_borra_solo_las_huerfanas(publicados, tmp_path):
         (tmp_path / nombre).write_bytes(b"w")
     assert limpiar_imagenes([proyecto], tmp_path) == ["viejo-600.webp", "x-1200.webp"]
     assert len(list(tmp_path.iterdir())) == 4
+
+
+def test_tipo_demo_se_publica(catalogo):
+    fuente = fuente_desde_fixture()
+    fuente["datos"]["links"]["tipo_demo"] = "sitio"
+    proyecto, _ = armar_proyecto(fuente, catalogo)
+    assert proyecto["links"]["tipo_demo"] == "sitio"
+    assert errores_de_esquema([proyecto]) == []
+
+
+def test_perfil_acepta_estudios_con_solo_el_anio():
+    perfil = validar_datos.leer_json(CARPETA_CONFIG.parent / "src" / "datos" / "perfil.json")
+    perfil["estudios"].append({
+        "titulo": {"es": "Tech Track", "en": "Tech Track"}, "institucion": "X", "inicio": "2025", "fin": "2025",
+        "detalle": None,
+    })
+    assert validar_datos.errores_de_esquema(ESQUEMA, "archivo_perfil", perfil, "perfil.json") == []
+    perfil["estudios"][-1]["inicio"] = "25"
+    assert validar_datos.errores_de_esquema(ESQUEMA, "archivo_perfil", perfil, "perfil.json") != []

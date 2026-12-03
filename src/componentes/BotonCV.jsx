@@ -10,7 +10,7 @@ export default function BotonCV({ perfil }) {
 
   if (pdf) {
     return (
-      <a href={pdf} download className={CLASES} title={t('cv.descargar_titulo_pdf')}>
+      <a href={pdf} download={t('cv.nombre_archivo')} className={CLASES} title={t('cv.descargar_titulo_pdf')}>
         {t('cv.descargar')}
       </a>
     )

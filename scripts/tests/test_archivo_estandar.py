@@ -57,7 +57,7 @@ def test_sin_ingles_es_advertencia_y_aplica_defaults():
     assert datos["slug"] == "proyecto-inventado"  # del nombre del repo
     assert datos["fecha_inicio"] == "2025-02-01"  # createdAt del repo
     assert datos["destacado"] is False
-    assert datos["links"] == {"demo": None, "repo": "auto", "otros": []}
+    assert datos["links"] == {"demo": None, "tipo_demo": "demo", "repo": "auto", "otros": []}
 
 
 def test_privado_fuerza_repo_null_y_captura_auto_false():
@@ -115,3 +115,10 @@ def test_slug_desde_nombre_repo():
     assert slug_desde_nombre_repo("Proyecto_BD") == "proyecto-bd"
     assert slug_desde_nombre_repo("mi-repo-viejo") == "mi-repo-viejo"
     assert slug_desde_nombre_repo("TP5 Sala.de escape") == "tp5-sala-de-escape"
+
+
+def test_tipo_demo_sitio_y_valor_invalido():
+    texto = leer_fixture("valido.md").replace("  repo: auto\n", "  tipo_demo: sitio\n  repo: auto\n", 1)
+    assert leer_archivo_estandar(texto, CONTEXTO_PUBLICO)["datos"]["links"]["tipo_demo"] == "sitio"
+    with pytest.raises(ErrorArchivoEstandar):
+        leer_archivo_estandar(texto.replace("tipo_demo: sitio", "tipo_demo: web"), CONTEXTO_PUBLICO)

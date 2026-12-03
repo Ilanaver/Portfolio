@@ -8,6 +8,9 @@ function periodoDe(estudio, idioma, t) {
   if (estudio.fin === null) {
     return t('ficha.desde', { inicio })
   }
+  if (estudio.fin === estudio.inicio) {
+    return inicio
+  }
   return t('ficha.rango', { inicio, fin: formatearPeriodo(estudio.fin, idioma) })
 }
 
@@ -18,9 +21,8 @@ export default function Estudios({ perfil }) {
       <ul className="m-0 flex flex-col gap-3 p-0">
         {perfil.estudios.map((estudio, indice) => (
           <li key={indice} className="marco list-none p-4">
-            <p className="m-0 text-lg font-medium">
-              <TextoIdioma valor={estudio.titulo} /> — {estudio.institucion}
-            </p>
+            <p className="m-0 text-lg font-medium">{estudio.institucion}</p>
+            <TextoIdioma valor={estudio.titulo} como="p" className="m-0" />
             <p className="m-0 font-mono text-sm text-tinta-suave">
               {periodoDe(estudio, idioma, t)}
               {estudio.detalle ? (

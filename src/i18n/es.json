@@ -38,15 +38,15 @@
   "cv": {
     "descargar": "Descargar CV",
     "descargar_titulo_pdf": "Descargar el CV en PDF",
-    "descargar_titulo_imprimir": "Abre la impresión: elegí \"Guardar como PDF\""
+    "descargar_titulo_imprimir": "Abre la impresión: elegí \"Guardar como PDF\"",
+    "nombre_archivo": "CV-Ilan-Averbuch.pdf"
   },
   "secciones": {
     "sobre_mi": "Sobre mí",
     "proyectos": "Proyectos",
     "problemas": "Problemas que resolví",
     "estudios": "Estudios",
-    "stack": "Stack",
-    "contacto": "Contacto"
+    "stack": "Stack"
   },
   "estados": {
     "activo": "Activo",
@@ -86,7 +86,8 @@
     "destacado": "Destacado",
     "ver_proyecto": "Ver proyecto",
     "ver_proyecto_aria": "Ver la página de {nombre}",
-    "mas_tecnologias": "+{cantidad}"
+    "mas_tecnologias": "+{cantidad}",
+    "sitio": "Ver página"
   },
   "captura": {
     "alt_auto": "Captura del sitio de {nombre}"
@@ -109,7 +110,8 @@
     "bitacora_en_espanol_otros": "+ {cantidad} entradas de la bitácora de desarrollo (en español)",
     "sin_linea_de_tiempo": "Todavía no hay hitos cargados.",
     "no_encontrado": "No encontré este proyecto.",
-    "ir_al_inicio": "Ir al inicio"
+    "ir_al_inicio": "Ir al inicio",
+    "abrir_sitio": "Abrir la página de {nombre} (sitio externo)"
   },
   "problemas": {
     "intro": "Problemas reales que aparecieron en mis proyectos: qué pasó, por qué y cómo lo arreglé.",
@@ -122,9 +124,6 @@
     "intro": "Lo que usé en mis proyectos, con la cantidad de proyectos en que aparece cada herramienta.",
     "cantidad_uno": "{cantidad} proyecto",
     "cantidad_otros": "{cantidad} proyectos"
-  },
-  "contacto": {
-    "texto": "La forma más rápida de contactarme es por correo:"
   },
   "impresion": {
     "proyectos_destacados": "Proyectos destacados",

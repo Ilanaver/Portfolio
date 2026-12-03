@@ -38,15 +38,15 @@
   "cv": {
     "descargar": "Download CV",
     "descargar_titulo_pdf": "Download the CV as a PDF",
-    "descargar_titulo_imprimir": "Opens the print dialog: choose \"Save as PDF\""
+    "descargar_titulo_imprimir": "Opens the print dialog: choose \"Save as PDF\"",
+    "nombre_archivo": "Ilan-Averbuch-CV.pdf"
   },
   "secciones": {
     "sobre_mi": "About me",
     "proyectos": "Projects",
     "problemas": "Problems I solved",
     "estudios": "Education",
-    "stack": "Stack",
-    "contacto": "Contact"
+    "stack": "Stack"
   },
   "estados": {
     "activo": "Active",
@@ -86,7 +86,8 @@
     "destacado": "Featured",
     "ver_proyecto": "View project",
     "ver_proyecto_aria": "View the page for {nombre}",
-    "mas_tecnologias": "+{cantidad}"
+    "mas_tecnologias": "+{cantidad}",
+    "sitio": "View site"
   },
   "captura": {
     "alt_auto": "Screenshot of {nombre}'s site"
@@ -109,7 +110,8 @@
     "bitacora_en_espanol_otros": "+ {cantidad} development log entries (in Spanish)",
     "sin_linea_de_tiempo": "No milestones yet.",
     "no_encontrado": "I couldn't find this project.",
-    "ir_al_inicio": "Go to the home page"
+    "ir_al_inicio": "Go to the home page",
+    "abrir_sitio": "Open {nombre}'s site (external)"
   },
   "problemas": {
     "intro": "Real problems that came up in my projects: what happened, why, and how I fixed it.",
@@ -122,9 +124,6 @@
     "intro": "What I've used in my projects, with the number of projects each tool appears in.",
     "cantidad_uno": "{cantidad} project",
     "cantidad_otros": "{cantidad} projects"
-  },
-  "contacto": {
-    "texto": "The quickest way to reach me is by email:"
   },
   "impresion": {
     "proyectos_destacados": "Featured projects",

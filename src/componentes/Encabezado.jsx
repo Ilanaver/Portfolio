@@ -4,13 +4,13 @@ import BotonCV from './BotonCV.jsx'
 import SelectorIdioma from './SelectorIdioma.jsx'
 import { TextoIdioma } from './MarcaSoloEspanol.jsx'
 
-const SECCIONES = ['sobre_mi', 'proyectos', 'problemas', 'estudios', 'stack', 'contacto']
+const SECCIONES = ['sobre_mi', 'proyectos', 'estudios', 'problemas', 'stack']
 
 function EnlacesContacto({ perfil }) {
   const { idioma, t } = useIdioma()
   const urlPortfolio = __SITIO_URL__ + rutaInicio(idioma)
   const enlaces = [
-    { clave: 'correo', url: 'mailto:' + perfil.contacto.email, visible: perfil.contacto.email },
+    { clave: 'correo', url: 'mailto:' + perfil.contacto.email, visible: perfil.contacto.email, siempreVisible: true },
     { clave: 'github', url: perfil.contacto.github, visible: urlVisible(perfil.contacto.github) },
   ]
   if (perfil.contacto.linkedin) {
@@ -21,8 +21,14 @@ function EnlacesContacto({ perfil }) {
       {enlaces.map((enlace) => (
         <li key={enlace.clave} className="list-none">
           <a href={enlace.url} className="inline-flex min-h-tactil items-center">
-            <span className="solo-pantalla">{t('encabezado.' + enlace.clave)}</span>
-            <span className="solo-impresion">{enlace.visible}</span>
+            {enlace.siempreVisible ? (
+              <span aria-label={t('encabezado.' + enlace.clave) + ': ' + enlace.visible}>{enlace.visible}</span>
+            ) : (
+              <>
+                <span className="solo-pantalla">{t('encabezado.' + enlace.clave)}</span>
+                <span className="solo-impresion">{enlace.visible}</span>
+              </>
+            )}
           </a>
         </li>
       ))}

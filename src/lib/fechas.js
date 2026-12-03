@@ -30,8 +30,11 @@ export function formatearMes(texto, idioma) {
   return formato.format(aFechaUtc(texto))
 }
 
-// Fecha de inicio o fin de un proyecto: se muestra a nivel mes aunque traiga día.
+// Fecha de inicio o fin: a nivel mes aunque traiga día; si es solo el año (AAAA, en estudios), el año.
 export function formatearPeriodo(texto, idioma) {
+  if (/^\d{4}$/.test(texto)) {
+    return texto
+  }
   return formatearMes(texto, idioma)
 }
 

@@ -126,6 +126,7 @@
           "additionalProperties": false,
           "properties": {
             "demo": { "oneOf": [{ "$ref": "#/$defs/url_https" }, { "type": "null" }] },
+            "tipo_demo": { "description": "demo (\"Ver demo\") o sitio (\"Ver página\": es la página real, no una demo).", "enum": ["demo", "sitio"] },
             "repo": { "enum": ["auto", null] },
             "otros": { "type": "array", "items": { "$ref": "#/$defs/link_otro" }, "maxItems": 3 }
           }
@@ -166,6 +167,7 @@
           "additionalProperties": false,
           "properties": {
             "demo": { "oneOf": [{ "$ref": "#/$defs/url_https" }, { "type": "null" }] },
+            "tipo_demo": { "description": "demo (\"Ver demo\") o sitio (\"Ver página\": es la página real, no una demo).", "enum": ["demo", "sitio"] },
             "repo": { "type": "null" },
             "otros": { "type": "array", "items": { "$ref": "#/$defs/link_otro" }, "maxItems": 3 }
           }

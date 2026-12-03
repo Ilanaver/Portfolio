@@ -59,7 +59,18 @@ export default function PaginaProyecto({ perfil, proyecto }) {
               </a>
             </p>
             <div className="grid gap-6 pt-2 md:grid-cols-[1.15fr_1fr]">
-              <ImagenProyecto proyecto={proyecto} principal sizes="(min-width: 768px) 540px, 100vw" />
+              {proyecto.links.demo ? (
+                <a
+                  href={proyecto.links.demo}
+                  rel="noopener"
+                  aria-label={t('proyecto.abrir_sitio', { nombre: nombreDe(proyecto, idioma) })}
+                  className="portada-con-link block self-start hover:opacity-90"
+                >
+                  <ImagenProyecto proyecto={proyecto} principal sizes="(min-width: 768px) 540px, 100vw" />
+                </a>
+              ) : (
+                <ImagenProyecto proyecto={proyecto} principal sizes="(min-width: 768px) 540px, 100vw" />
+              )}
               <div className="flex min-w-0 flex-col gap-3">
                 <IndicadorEstado estado={proyecto.estado} className="text-tinta-suave" />
                 <h1 className="m-0 font-mono text-3xl font-medium leading-tight">{nombreDe(proyecto, idioma)}</h1>
