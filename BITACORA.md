@@ -5,6 +5,33 @@ El título de cada entrada es PÚBLICO (aparece en el portfolio en español); el
 
 ---
 
+## 03/12/2026 — Capturas de tres proyectos publicadas y log del commit del bot sin nombres de archivos
+
+**Cambios**
+- Push del portfolio (`93b12de..decd0d5`) y de las fichas aprobadas de tres repos privados (descripción nueva,
+  aclaración de herramienta privada, `tipo_demo: sitio`, capturas manuales con `imagen.aprobada`).
+- Corrida manual 47223438162 en verde: commit del bot `43e28db` con las tres capturas en WebP (1200 y 600), los
+  estudios nuevos y `tipo_demo`. Vercel lo desplegó (success). En producción: estudios en ES y EN, correo visible,
+  descarga como `CV-Ilan-Averbuch.pdf` / `Ilan-Averbuch-CV.pdf`, sin sección de contacto al final, "View site"
+  y portada con link en ibit, y la aclaración de herramienta privada en el scanner.
+
+**Problema**
+- El log de esa corrida listaba los WebP nuevos con su slug (`create mode … public/proyectos/<slug>-1200.webp`),
+  incluidos los de proyectos privados. Los slugs ya son públicos (URLs del sitio y archivos del repo), pero §4.4
+  pide que ningún log los nombre.
+
+**Causa**
+- `git commit` del paso "Commit y push" imprime la lista de archivos creados; esa salida no pasa por el filtro de
+  redacción.
+
+**Arreglo**
+- `git commit -q` en `actualizar-datos.yml`. `actionlint` sin observaciones.
+
+**Pendiente**
+- URL de LinkedIn para `config/perfil.yml` (llegó el texto de ejemplo sin reemplazar).
+
+---
+
 ## 03/12/2026 — Contacto en el encabezado, estudios del CV y botón "Ver página"
 
 **Cambios**

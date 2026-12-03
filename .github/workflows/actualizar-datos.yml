@@ -105,7 +105,8 @@ jobs:
           for carpeta in src/datos public/proyectos public/cv; do
             if [ -e "$carpeta" ]; then git add -A -- "$carpeta"; fi
           done
-          git commit -m "datos: actualización automática (${cantidad} proyectos)"
+          # -q: sin la lista de archivos, que nombraría por su slug las capturas de proyectos privados (§4.4).
+          git commit -q -m "datos: actualización automática (${cantidad} proyectos)"
           if ! git push; then
             git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
