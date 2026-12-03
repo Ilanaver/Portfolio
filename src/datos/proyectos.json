@@ -76,7 +76,8 @@
       "links": {
         "demo": null,
         "otros": [],
-        "repo": null
+        "repo": null,
+        "tipo_demo": "demo"
       },
       "nombre": {
         "en": "DCA Scanner",
@@ -142,6 +143,10 @@
     {
       "bitacora": [
         {
+          "fecha": "2026-12-03",
+          "titulo": "Contacto en el encabezado, estudios del CV y botón \"Ver página\""
+        },
+        {
           "fecha": "2026-11-20",
           "titulo": "El botón de CV descarga el CV propio de Ilán en cada idioma"
         },
@@ -176,10 +181,6 @@
         {
           "fecha": "2026-11-18",
           "titulo": "Primera corrida automática publicada y test aislado del resumen de Actions"
-        },
-        {
-          "fecha": "2026-11-18",
-          "titulo": "Workflow de actualización corregido: ruta temporal fuera del contexto del job"
         }
       ],
       "clave": "pub-1ddb2727",
@@ -251,7 +252,8 @@
       "links": {
         "demo": "https://portfolio-eight-blond-udezm8x9wj.vercel.app/",
         "otros": [],
-        "repo": "https://github.com/Ilanaver/Portfolio"
+        "repo": "https://github.com/Ilanaver/Portfolio",
+        "tipo_demo": "demo"
       },
       "nombre": {
         "en": "Portfolio and CV",
@@ -386,7 +388,8 @@
       "links": {
         "demo": null,
         "otros": [],
-        "repo": null
+        "repo": null,
+        "tipo_demo": "demo"
       },
       "nombre": {
         "en": "Rivot",
@@ -509,7 +512,8 @@
       "links": {
         "demo": "https://ibit-eosin.vercel.app",
         "otros": [],
-        "repo": null
+        "repo": null,
+        "tipo_demo": "demo"
       },
       "nombre": {
         "en": "ibit",
@@ -640,7 +644,8 @@
       "links": {
         "demo": null,
         "otros": [],
-        "repo": null
+        "repo": null,
+        "tipo_demo": "demo"
       },
       "nombre": {
         "en": "Faceless videos",
@@ -807,7 +812,8 @@
       "links": {
         "demo": null,
         "otros": [],
-        "repo": "https://github.com/Ilanaver/Proyecto_BD"
+        "repo": "https://github.com/Ilanaver/Proyecto_BD",
+        "tipo_demo": "demo"
       },
       "nombre": {
         "en": "Money Minds",
