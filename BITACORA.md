@@ -5,6 +5,20 @@ El título de cada entrada es PÚBLICO (aparece en el portfolio en español); el
 
 ---
 
+## 05/12/2026 — Simulador del Mundial: la predicción previa contra el resultado real
+
+**Cambios**
+- `config/proyectos_extra/simulador-mundial-2026.md` (pedido de Ilán): "Resultado" / "Outcome" reescritos (743 y
+  666 caracteres) con lo que el modelo proyectaba antes del primer partido y cómo terminó: la final real
+  España–Argentina era su cuadro más probable, con España ganándole a Francia en semifinales; daba a Argentina
+  51 a 49 en la final y ganó España 1-0 en el alargue. También que da para cada partido la probabilidad de cada
+  resultado y el marcador más probable.
+- Hito 2026-07-19 en ES y EN; `fecha_fin` y `ultima_actividad` pasan a 2026-07 (mes de la final).
+- Datos verificados contra las salidas guardadas del proyecto (`probabilidades_mundial2026.csv` del 10/06 y el
+  cuadro por defecto del 11/06) y contra los resultados publicados de semifinales y final.
+
+---
+
 ## 05/12/2026 — Redirección de la dirección vieja corregida para todas las páginas
 
 **Problema**
