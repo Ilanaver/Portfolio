@@ -5,6 +5,22 @@ El título de cada entrada es PÚBLICO (aparece en el portfolio en español); el
 
 ---
 
+## 05/12/2026 — Headers de seguridad en todo el sitio
+
+**Cambios**
+- Revisión de seguridad: HTTPS válido (TLS 1.3, HSTS, http → https), sin secretos en el historial, sin datos
+  privados versionados, `npm audit` y `pip-audit` sin vulnerabilidades, escaneo de secretos y bloqueo de push
+  activos en GitHub. Faltaban headers de seguridad.
+- `vercel.json`: para todas las rutas, `Content-Security-Policy` (todo desde el propio dominio; `'unsafe-inline'`
+  en scripts y estilos por la redirección de `/` y los estilos en línea; `frame-ancestors 'none'`,
+  `object-src 'none'`, `form-action 'none'`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`,
+  `Referrer-Policy: strict-origin-when-cross-origin` y `Permissions-Policy` sin cámara, micrófono, ubicación,
+  pagos ni USB.
+- Probado en local con Chromium y los headers aplicados: redirección por idioma, páginas de proyecto, 404,
+  filtros y descarga del CV funcionan; ninguna violación de la CSP.
+
+---
+
 ## 05/12/2026 — Simulador del Mundial: aciertos del pronóstico previo y durante el torneo
 
 **Cambios**
