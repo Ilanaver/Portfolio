@@ -5,6 +5,19 @@ El título de cada entrada es PÚBLICO (aparece en el portfolio en español); el
 
 ---
 
+## 05/12/2026 — Simulador del Mundial: aciertos del pronóstico previo y durante el torneo
+
+**Cambios**
+- `config/proyectos_extra/simulador-mundial-2026.md` (pedido de Ilán): "Resultado" / "Outcome" con los aciertos del
+  pronóstico previo al primer partido (11 de 12 ganadores de grupo, 5 de 8 cuartofinalistas, 3 de 4
+  semifinalistas y la final exacta) y tres hitos fechados nuevos en ES y EN: fase de grupos (11/12 ganadores,
+  orden exacto de 5 grupos, 19 de 24 clasificados directos), dieciseisavos con la versión del 30/06 (13 de 16,
+  Noruega sobre Costa de Marfil, dos marcadores exactos) y semifinales (3 de 4, España sobre Francia).
+- Conteos verificados con un script contra las salidas guardadas del proyecto (11/06 y 30/06) y los resultados
+  publicados de cada fase.
+
+---
+
 ## 05/12/2026 — Simulador del Mundial: la predicción previa contra el resultado real
 
 **Cambios**
