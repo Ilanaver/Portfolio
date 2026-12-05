@@ -15,6 +15,11 @@
       "hitos": {
         "en": [
           {
+            "fecha": "2026-12-05",
+            "texto": "CEDEARs page: the ones you can buy in Argentina, each with the verdict of its underlying US stock.",
+            "tipo": "hito"
+          },
+          {
             "fecha": "2026-11-10",
             "texto": "Weekly estimates stuck at 0 → Yahoo rate limit → backoff and retries: up to 2,100.",
             "tipo": "arreglo"
@@ -41,6 +46,11 @@
           }
         ],
         "es": [
+          {
+            "fecha": "2026-12-05",
+            "texto": "Pantalla de CEDEARs: los que se pueden comprar en Argentina, con el veredicto de su acción original.",
+            "tipo": "hito"
+          },
           {
             "fecha": "2026-11-10",
             "texto": "Estimados semanales en 0 → rate limit de Yahoo → pausas y reintentos: pasan a 2.100.",
