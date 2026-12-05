@@ -29,8 +29,9 @@ from portfolio.capturas_auto import ErrorCaptura, abrir_navegador, capturar_proy
 from portfolio.etiquetas import cargar_catalogo
 from portfolio.identidad import REDACTOR, clave_opaca, imprimir, instalar_gancho_de_excepciones
 from portfolio.imagenes import ErrorImagen, procesar_imagen_manual
+from portfolio.videos import ErrorVideo, publicar_video
 from portfolio.perfil import armar_perfil, escribir_perfil
-from portfolio.proyectos_extra import leer_extra, leer_imagen_extra, listar_archivos
+from portfolio.proyectos_extra import leer_archivo_extra, leer_extra, leer_imagen_extra, listar_archivos
 from portfolio.salida import (
     ErrorFallaTotal,
     advertencia,
@@ -62,7 +63,7 @@ RUTAS_POR_DEFECTO = {
 # bitácora sin títulos) va solo al resumen de la corrida.
 TIPOS_PARA_ISSUE = {
     "no_se_pudo_leer", "no_valida", "bitacora_no_disponible", "imagen_sin_aprobar", "imagen_invalida",
-    "captura_auto_fallida", "slug_repetido", "timeout", "prueba_falla_repo", "cv_pdf_fallido",
+    "captura_auto_fallida", "slug_repetido", "timeout", "prueba_falla_repo", "cv_pdf_fallido", "video_invalido",
 }
 
 
@@ -160,9 +161,27 @@ def imagen_inicial(fuente, anteriores):
     return None
 
 
-def completar_fuente(fuente, leer_imagen, bitacora, huellas, anteriores, rutas, corrida, catalogo):
-    """Imagen manual + armado. Devuelve el proyecto de salida."""
+def video_de(fuente, leer_relativo, anteriores, rutas, corrida):
+    """Video de ejemplo por idioma. Privados: no se publica (aviso). Si falla, queda el anterior + advertencia."""
+    video = fuente["datos"].get("video")
+    if not video:
+        return None
+    if fuente["es_privado"]:
+        corrida.advertir(fuente["clave"], None, "video_no_soportado_en_privados")
+        return None
+    try:
+        return publicar_video(video, fuente["datos"]["slug"], leer_relativo, rutas["imagenes"])
+    except (ErrorVideo, ErrorGitHub, ErrorArchivoEstandar) as error:
+        motivo = getattr(error, "motivo", None) or getattr(error, "tipo", None)
+        anterior = anteriores.get(fuente["clave"])
+        corrida.advertir(fuente["clave"], fuente["nombre_publico"], "video_invalido", str(motivo) + "; se mantiene el video anterior")
+        return anterior.get("video") if anterior else None
+
+
+def completar_fuente(fuente, leer_imagen, bitacora, huellas, anteriores, rutas, corrida, catalogo, leer_relativo=None):
+    """Imagen manual + video + armado. Devuelve el proyecto de salida."""
     datos = fuente["datos"]
+    fuente["video"] = video_de(fuente, leer_relativo, anteriores, rutas, corrida) if leer_relativo else None
     if datos["imagen"]:
         fuente["imagen"] = imagen_manual(leer_imagen(), fuente, huellas, anteriores, rutas, corrida)
         fuente["tiene_manual"] = True
@@ -204,7 +223,10 @@ def procesar_repo(cliente, repo, anteriores, huellas, rutas, corrida, catalogo):
     def leer_imagen():
         return cliente.leer_archivo(repo["dueno"], repo["nombre"], datos["imagen"]["archivo"])
 
-    proyecto = completar_fuente(fuente, leer_imagen, bitacora, huellas, anteriores, rutas, corrida, catalogo)
+    def leer_relativo(ruta):
+        return cliente.leer_archivo(repo["dueno"], repo["nombre"], ruta)
+
+    proyecto = completar_fuente(fuente, leer_imagen, bitacora, huellas, anteriores, rutas, corrida, catalogo, leer_relativo)
     return {"clave": clave, "estado": "ok", "proyecto": proyecto, "nombre_publico": nombre_publico}, fuente
 
 
@@ -220,7 +242,10 @@ def procesar_extra(ruta, anteriores, huellas, rutas, corrida, catalogo):
     }
     for tipo in extra["advertencias"]:
         corrida.advertir(extra["clave"], nombre_publico, tipo)
-    proyecto = completar_fuente(fuente, lambda: leer_imagen_extra(extra), [], huellas, anteriores, rutas, corrida, catalogo)
+    proyecto = completar_fuente(
+        fuente, lambda: leer_imagen_extra(extra), [], huellas, anteriores, rutas, corrida, catalogo,
+        lambda ruta: leer_archivo_extra(extra, ruta, "videos"),
+    )
     return {"clave": extra["clave"], "estado": "ok", "proyecto": proyecto, "nombre_publico": nombre_publico}, fuente
 
 

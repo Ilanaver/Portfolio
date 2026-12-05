@@ -3,34 +3,80 @@
   "$id": "https://portfolio.local/esquema_salida.json",
   "title": "Salida del portfolio: src/datos/proyectos.json y src/datos/perfil.json (lista blanca)",
   "$defs": {
-    "texto_corto": { "type": "string", "minLength": 1 },
+    "texto_corto": {
+      "type": "string",
+      "minLength": 1
+    },
     "texto_es_en": {
       "description": "Texto traducible. 'en' null = se muestra el español con la marca 'solo en español'.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["es", "en"],
+      "required": [
+        "es",
+        "en"
+      ],
       "properties": {
-        "es": { "$ref": "#/$defs/texto_corto" },
-        "en": { "oneOf": [{ "$ref": "#/$defs/texto_corto" }, { "type": "null" }] }
+        "es": {
+          "$ref": "#/$defs/texto_corto"
+        },
+        "en": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/texto_corto"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
       }
     },
     "texto_es_en_completo": {
       "description": "Texto con las dos versiones siempre presentes (ej. nombre, que sin traducción repite el español).",
       "type": "object",
       "additionalProperties": false,
-      "required": ["es", "en"],
+      "required": [
+        "es",
+        "en"
+      ],
       "properties": {
-        "es": { "type": "string", "minLength": 1, "maxLength": 60 },
-        "en": { "type": "string", "minLength": 1, "maxLength": 60 }
+        "es": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        }
       }
     },
     "descripcion": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["es", "en"],
+      "required": [
+        "es",
+        "en"
+      ],
       "properties": {
-        "es": { "type": "string", "minLength": 1, "maxLength": 160 },
-        "en": { "oneOf": [{ "type": "string", "minLength": 1, "maxLength": 160 }, { "type": "null" }] }
+        "es": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "en": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
       }
     },
     "fecha": {
@@ -52,71 +98,178 @@
       "type": "string",
       "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
     },
-    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$", "minLength": 1, "maxLength": 60 },
-    "url_https": { "type": "string", "pattern": "^https://[^\\s]+$", "maxLength": 300 },
-    "url_https_o_null": { "oneOf": [{ "$ref": "#/$defs/url_https" }, { "type": "null" }] },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "url_https": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$",
+      "maxLength": 300
+    },
+    "url_https_o_null": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/url_https"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "categoria": {
-      "enum": ["lenguaje", "frontend", "backend", "datos", "infra", "automatizacion", "mensajeria", "ia", null]
+      "enum": [
+        "lenguaje",
+        "frontend",
+        "backend",
+        "datos",
+        "infra",
+        "automatizacion",
+        "mensajeria",
+        "ia",
+        null
+      ]
     },
     "etiqueta": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["nombre", "categoria"],
+      "required": [
+        "nombre",
+        "categoria"
+      ],
       "properties": {
-        "nombre": { "type": "string", "minLength": 1, "maxLength": 40 },
-        "categoria": { "$ref": "#/$defs/categoria" }
+        "nombre": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "categoria": {
+          "$ref": "#/$defs/categoria"
+        }
       }
     },
     "hito": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["fecha", "texto", "tipo"],
+      "required": [
+        "fecha",
+        "texto",
+        "tipo"
+      ],
       "properties": {
-        "fecha": { "$ref": "#/$defs/dia" },
-        "texto": { "type": "string", "minLength": 1, "maxLength": 300 },
-        "tipo": { "enum": ["hito", "arreglo"] }
+        "fecha": {
+          "$ref": "#/$defs/dia"
+        },
+        "texto": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "tipo": {
+          "enum": [
+            "hito",
+            "arreglo"
+          ]
+        }
       }
     },
-    "lista_hitos": { "type": "array", "items": { "$ref": "#/$defs/hito" }, "maxItems": 60 },
+    "lista_hitos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/hito"
+      },
+      "maxItems": 60
+    },
     "entrada_bitacora": {
       "description": "De la bitácora se publica SOLO fecha + título; nunca el cuerpo.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["fecha", "titulo"],
+      "required": [
+        "fecha",
+        "titulo"
+      ],
       "properties": {
-        "fecha": { "$ref": "#/$defs/dia" },
-        "titulo": { "type": "string", "minLength": 1, "maxLength": 100 }
+        "fecha": {
+          "$ref": "#/$defs/dia"
+        },
+        "titulo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
       }
     },
     "archivos_imagen": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["1200", "600"],
+      "required": [
+        "1200",
+        "600"
+      ],
       "properties": {
-        "1200": { "type": "string", "pattern": "^/proyectos/[a-z0-9-]+-1200\\.webp$" },
-        "600": { "type": "string", "pattern": "^/proyectos/[a-z0-9-]+-600\\.webp$" }
+        "1200": {
+          "type": "string",
+          "pattern": "^/proyectos/[a-z0-9-]+-1200\\.webp$"
+        },
+        "600": {
+          "type": "string",
+          "pattern": "^/proyectos/[a-z0-9-]+-600\\.webp$"
+        }
       }
     },
     "imagen": {
       "description": "Captura manual o automática. Si hay una sola imagen, 'es' y 'en' apuntan a los mismos archivos.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["origen", "alt", "ancho", "alto", "archivos"],
+      "required": [
+        "origen",
+        "alt",
+        "ancho",
+        "alto",
+        "archivos"
+      ],
       "properties": {
-        "origen": { "enum": ["manual", "auto"] },
+        "origen": {
+          "enum": [
+            "manual",
+            "auto"
+          ]
+        },
         "alt": {
           "description": "Solo capturas manuales; las automáticas arman el alt desde i18n.",
-          "oneOf": [{ "$ref": "#/$defs/texto_es_en" }, { "type": "null" }]
+          "oneOf": [
+            {
+              "$ref": "#/$defs/texto_es_en"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
-        "ancho": { "type": "integer", "minimum": 1 },
-        "alto": { "type": "integer", "minimum": 1 },
+        "ancho": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "alto": {
+          "type": "integer",
+          "minimum": 1
+        },
         "archivos": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["es", "en"],
+          "required": [
+            "es",
+            "en"
+          ],
           "properties": {
-            "es": { "$ref": "#/$defs/archivos_imagen" },
-            "en": { "$ref": "#/$defs/archivos_imagen" }
+            "es": {
+              "$ref": "#/$defs/archivos_imagen"
+            },
+            "en": {
+              "$ref": "#/$defs/archivos_imagen"
+            }
           }
         }
       }
@@ -124,19 +277,43 @@
     "link_otro": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["texto", "url"],
+      "required": [
+        "texto",
+        "url"
+      ],
       "properties": {
-        "texto": { "$ref": "#/$defs/texto_es_en" },
-        "url": { "$ref": "#/$defs/url_https" }
+        "texto": {
+          "$ref": "#/$defs/texto_es_en"
+        },
+        "url": {
+          "$ref": "#/$defs/url_https"
+        }
       }
     },
     "proyecto": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "clave", "origen", "es_privado", "slug", "slugs_anteriores", "nombre", "descripcion", "estado",
-        "fecha_inicio", "fecha_fin", "ultima_actividad", "destacado", "tecnologias", "servicios", "links",
-        "imagen", "idea_original", "resultado", "hitos", "bitacora"
+        "clave",
+        "origen",
+        "es_privado",
+        "slug",
+        "slugs_anteriores",
+        "nombre",
+        "descripcion",
+        "estado",
+        "fecha_inicio",
+        "fecha_fin",
+        "ultima_actividad",
+        "destacado",
+        "tecnologias",
+        "servicios",
+        "links",
+        "imagen",
+        "idea_original",
+        "resultado",
+        "hitos",
+        "bitacora"
       ],
       "properties": {
         "clave": {
@@ -144,81 +321,237 @@
           "type": "string",
           "pattern": "^((priv|pub)-[0-9a-f]{8}|extra-[a-z0-9-]+)$"
         },
-        "origen": { "enum": ["repo", "extra"] },
-        "es_privado": { "type": "boolean" },
-        "slug": { "$ref": "#/$defs/slug" },
+        "origen": {
+          "enum": [
+            "repo",
+            "extra"
+          ]
+        },
+        "es_privado": {
+          "type": "boolean"
+        },
+        "slug": {
+          "$ref": "#/$defs/slug"
+        },
         "slugs_anteriores": {
           "type": "array",
-          "items": { "$ref": "#/$defs/slug" },
+          "items": {
+            "$ref": "#/$defs/slug"
+          },
           "uniqueItems": true,
           "maxItems": 10
         },
-        "nombre": { "$ref": "#/$defs/texto_es_en_completo" },
-        "descripcion": { "$ref": "#/$defs/descripcion" },
-        "estado": { "enum": ["activo", "terminado", "pausado"] },
-        "fecha_inicio": { "$ref": "#/$defs/fecha" },
-        "fecha_fin": { "oneOf": [{ "$ref": "#/$defs/fecha" }, { "type": "null" }] },
-        "ultima_actividad": { "$ref": "#/$defs/mes" },
-        "destacado": { "type": "boolean" },
+        "nombre": {
+          "$ref": "#/$defs/texto_es_en_completo"
+        },
+        "descripcion": {
+          "$ref": "#/$defs/descripcion"
+        },
+        "estado": {
+          "enum": [
+            "activo",
+            "terminado",
+            "pausado"
+          ]
+        },
+        "fecha_inicio": {
+          "$ref": "#/$defs/fecha"
+        },
+        "fecha_fin": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/fecha"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ultima_actividad": {
+          "$ref": "#/$defs/mes"
+        },
+        "destacado": {
+          "type": "boolean"
+        },
         "tecnologias": {
           "type": "array",
-          "items": { "$ref": "#/$defs/etiqueta" },
+          "items": {
+            "$ref": "#/$defs/etiqueta"
+          },
           "minItems": 1,
           "maxItems": 15
         },
-        "servicios": { "type": "array", "items": { "$ref": "#/$defs/etiqueta" }, "maxItems": 15 },
+        "servicios": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/etiqueta"
+          },
+          "maxItems": 15
+        },
         "links": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["demo", "repo", "otros"],
+          "required": [
+            "demo",
+            "repo",
+            "otros"
+          ],
           "properties": {
-            "demo": { "$ref": "#/$defs/url_https_o_null" },
-            "tipo_demo": { "enum": ["demo", "sitio"] },
-            "repo": { "$ref": "#/$defs/url_https_o_null" },
-            "otros": { "type": "array", "items": { "$ref": "#/$defs/link_otro" }, "maxItems": 3 }
+            "demo": {
+              "$ref": "#/$defs/url_https_o_null"
+            },
+            "tipo_demo": {
+              "enum": [
+                "demo",
+                "sitio"
+              ]
+            },
+            "repo": {
+              "$ref": "#/$defs/url_https_o_null"
+            },
+            "otros": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/link_otro"
+              },
+              "maxItems": 3
+            }
           }
         },
-        "imagen": { "oneOf": [{ "$ref": "#/$defs/imagen" }, { "type": "null" }] },
-        "idea_original": { "$ref": "#/$defs/texto_es_en" },
-        "resultado": { "$ref": "#/$defs/texto_es_en" },
+        "imagen": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/imagen"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "idea_original": {
+          "$ref": "#/$defs/texto_es_en"
+        },
+        "resultado": {
+          "$ref": "#/$defs/texto_es_en"
+        },
         "hitos": {
           "description": "es = ## Hitos; en = ## Milestones (null → fallback al español con marca).",
           "type": "object",
           "additionalProperties": false,
-          "required": ["es", "en"],
+          "required": [
+            "es",
+            "en"
+          ],
           "properties": {
-            "es": { "$ref": "#/$defs/lista_hitos" },
-            "en": { "oneOf": [{ "$ref": "#/$defs/lista_hitos" }, { "type": "null" }] }
+            "es": {
+              "$ref": "#/$defs/lista_hitos"
+            },
+            "en": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/lista_hitos"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
           }
         },
         "bitacora": {
           "description": "Solo con mostrar_bitacora: true; solo fecha + título; solo se muestra en /es/.",
           "type": "array",
-          "items": { "$ref": "#/$defs/entrada_bitacora" },
+          "items": {
+            "$ref": "#/$defs/entrada_bitacora"
+          },
           "maxItems": 30
+        },
+        "video": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/video"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "allOf": [
         {
-          "if": { "properties": { "estado": { "const": "terminado" } } },
-          "then": { "properties": { "fecha_fin": { "$ref": "#/$defs/fecha" } } }
+          "if": {
+            "properties": {
+              "estado": {
+                "const": "terminado"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "fecha_fin": {
+                "$ref": "#/$defs/fecha"
+              }
+            }
+          }
         },
         {
-          "if": { "properties": { "estado": { "const": "activo" } } },
-          "then": { "properties": { "fecha_fin": { "type": "null" } } }
+          "if": {
+            "properties": {
+              "estado": {
+                "const": "activo"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "fecha_fin": {
+                "type": "null"
+              }
+            }
+          }
         },
         {
           "description": "Un repo privado nunca publica el link a su repo.",
-          "if": { "properties": { "es_privado": { "const": true } } },
-          "then": { "properties": { "links": { "properties": { "repo": { "type": "null" } } } } }
+          "if": {
+            "properties": {
+              "es_privado": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "links": {
+                "properties": {
+                  "repo": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          }
         },
         {
           "description": "Un proyecto sin repo no tiene link a repo ni bitácora.",
-          "if": { "properties": { "origen": { "const": "extra" } } },
+          "if": {
+            "properties": {
+              "origen": {
+                "const": "extra"
+              }
+            }
+          },
           "then": {
             "properties": {
-              "links": { "properties": { "repo": { "type": "null" } } },
-              "bitacora": { "maxItems": 0 }
+              "links": {
+                "properties": {
+                  "repo": {
+                    "type": "null"
+                  }
+                }
+              },
+              "bitacora": {
+                "maxItems": 0
+              }
             }
           }
         }
@@ -227,64 +560,199 @@
     "archivo_proyectos": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["version", "proyectos"],
+      "required": [
+        "version",
+        "proyectos"
+      ],
       "properties": {
-        "version": { "const": 1 },
-        "proyectos": { "type": "array", "items": { "$ref": "#/$defs/proyecto" } }
+        "version": {
+          "const": 1
+        },
+        "proyectos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/proyecto"
+          }
+        }
       }
     },
     "estudio": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["titulo", "institucion", "inicio", "fin", "detalle"],
+      "required": [
+        "titulo",
+        "institucion",
+        "inicio",
+        "fin",
+        "detalle"
+      ],
       "properties": {
-        "titulo": { "$ref": "#/$defs/texto_es_en" },
-        "institucion": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "inicio": { "$ref": "#/$defs/fecha_estudio" },
-        "fin": { "oneOf": [{ "$ref": "#/$defs/fecha_estudio" }, { "type": "null" }] },
-        "detalle": { "oneOf": [{ "$ref": "#/$defs/texto_es_en" }, { "type": "null" }] }
+        "titulo": {
+          "$ref": "#/$defs/texto_es_en"
+        },
+        "institucion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "inicio": {
+          "$ref": "#/$defs/fecha_estudio"
+        },
+        "fin": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/fecha_estudio"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detalle": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/texto_es_en"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
       }
     },
     "archivo_perfil": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["version", "nombre", "titular", "sobre_mi", "estudios", "contacto", "cv_pdf"],
+      "required": [
+        "version",
+        "nombre",
+        "titular",
+        "sobre_mi",
+        "estudios",
+        "contacto",
+        "cv_pdf"
+      ],
       "properties": {
-        "version": { "const": 1 },
-        "nombre": { "type": "string", "minLength": 1, "maxLength": 60 },
-        "titular": { "$ref": "#/$defs/texto_es_en" },
+        "version": {
+          "const": 1
+        },
+        "nombre": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "titular": {
+          "$ref": "#/$defs/texto_es_en"
+        },
         "sobre_mi": {
           "description": "Párrafos.",
           "type": "array",
-          "items": { "$ref": "#/$defs/texto_es_en" },
+          "items": {
+            "$ref": "#/$defs/texto_es_en"
+          },
           "minItems": 1,
           "maxItems": 5
         },
-        "estudios": { "type": "array", "items": { "$ref": "#/$defs/estudio" }, "minItems": 1 },
+        "estudios": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/estudio"
+          },
+          "minItems": 1
+        },
         "contacto": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["email", "github", "linkedin"],
+          "required": [
+            "email",
+            "github",
+            "linkedin"
+          ],
           "properties": {
-            "email": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" },
-            "github": { "$ref": "#/$defs/url_https" },
-            "linkedin": { "$ref": "#/$defs/url_https_o_null" }
+            "email": {
+              "type": "string",
+              "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+            },
+            "github": {
+              "$ref": "#/$defs/url_https"
+            },
+            "linkedin": {
+              "$ref": "#/$defs/url_https_o_null"
+            }
           }
         },
         "cv_pdf": {
           "description": "null en la Fase 1 (el botón imprime); desde la Fase 2 lo completa generar_cv.py.",
           "oneOf": [
-            { "type": "null" },
+            {
+              "type": "null"
+            },
             {
               "type": "object",
               "additionalProperties": false,
-              "required": ["es", "en"],
+              "required": [
+                "es",
+                "en"
+              ],
               "properties": {
-                "es": { "const": "/cv/cv-es.pdf" },
-                "en": { "const": "/cv/cv-en.pdf" }
+                "es": {
+                  "const": "/cv/cv-es.pdf"
+                },
+                "en": {
+                  "const": "/cv/cv-en.pdf"
+                }
               }
             }
           ]
+        }
+      }
+    },
+    "archivos_video": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mp4",
+        "poster",
+        "ancho",
+        "alto"
+      ],
+      "properties": {
+        "mp4": {
+          "type": "string",
+          "pattern": "^/proyectos/[a-z0-9-]+\\.mp4$"
+        },
+        "poster": {
+          "type": "string",
+          "pattern": "^/proyectos/[a-z0-9-]+-poster\\.webp$"
+        },
+        "ancho": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "alto": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "video": {
+      "description": "Video de ejemplo por idioma (si no hay versión en inglés, en apunta a los archivos de es).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "descripcion",
+        "es",
+        "en"
+      ],
+      "properties": {
+        "descripcion": {
+          "$ref": "#/$defs/texto_es_en"
+        },
+        "es": {
+          "$ref": "#/$defs/archivos_video"
+        },
+        "en": {
+          "$ref": "#/$defs/archivos_video"
         }
       }
     }

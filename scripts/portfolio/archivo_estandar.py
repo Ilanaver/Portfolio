@@ -254,6 +254,19 @@ def captura_auto_efectiva(datos, es_privado):
     return not es_privado
 
 
+def video_normalizado(video):
+    if not video:
+        return None
+    en = None
+    if video.get("archivo_en"):
+        en = {"archivo": video["archivo_en"], "poster": video["poster_en"]}
+    return {
+        "es": {"archivo": video["archivo"], "poster": video["poster"]},
+        "en": en,
+        "descripcion": texto_es_en(video["descripcion"], video.get("descripcion_en")),
+    }
+
+
 def imagen_normalizada(imagen):
     if not imagen:
         return None
@@ -404,6 +417,7 @@ def leer_archivo_estandar(texto, contexto):
         },
         "captura_auto": captura_auto_efectiva(datos, es_privado),
         "imagen": imagen_normalizada(datos.get("imagen")),
+        "video": video_normalizado(datos.get("video")),
         "bitacora": bitacora_normalizada(datos),
         "idea_original": textos["idea_original"],
         "resultado": textos["resultado"],

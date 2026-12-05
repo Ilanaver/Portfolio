@@ -18,6 +18,14 @@ links:
   demo: null
   repo: null
   otros: []
+video:
+  # Preparados con scripts/preparar_video.py (H.264 liviano, sin metadatos).
+  archivo: videos/videos-faceless-es.mp4
+  poster: videos/videos-faceless-es.webp
+  archivo_en: videos/videos-faceless-en.mp4
+  poster_en: videos/videos-faceless-en.webp
+  descripcion: "Short de ejemplo en español, narrado con mi voz: guion con fuentes, subtítulos sincronizados y animación hechos por el pipeline."
+  descripcion_en: "Sample Short in English with a generated voice: sourced script, synced captions and animation made by the pipeline."
 ---
 
 ## Idea original

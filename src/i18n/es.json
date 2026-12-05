@@ -111,7 +111,8 @@
     "sin_linea_de_tiempo": "Todavía no hay hitos cargados.",
     "no_encontrado": "No encontré este proyecto.",
     "ir_al_inicio": "Ir al inicio",
-    "abrir_sitio": "Abrir la página de {nombre} (sitio externo, se abre en una pestaña nueva)"
+    "abrir_sitio": "Abrir la página de {nombre} (sitio externo, se abre en una pestaña nueva)",
+    "video_aria": "Video de ejemplo de {nombre}"
   },
   "problemas": {
     "intro": "Problemas reales que aparecieron en mis proyectos: qué pasó, por qué y cómo lo arreglé.",

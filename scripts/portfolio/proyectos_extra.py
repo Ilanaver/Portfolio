@@ -62,6 +62,17 @@ def leer_imagen_extra(extra):
     return ruta.read_bytes()
 
 
+def leer_archivo_extra(extra, relativa, subcarpeta):
+    """Bytes de un archivo del proyecto extra, solo dentro de <carpeta>/<subcarpeta>/ (sin salirse con '..')."""
+    ruta = (extra["carpeta"] / relativa).resolve()
+    permitida = (extra["carpeta"] / subcarpeta).resolve()
+    if permitida not in ruta.parents:
+        raise ErrorArchivoEstandar("video_invalido", ["el archivo tiene que estar dentro de " + subcarpeta + "/"])
+    if not ruta.exists():
+        raise ErrorArchivoEstandar("video_invalido", ["no existe " + relativa])
+    return ruta.read_bytes()
+
+
 def meses_entre(mes_aaaa_mm, hoy):
     anio, mes = mes_aaaa_mm.split("-")
     return (hoy.year - int(anio)) * 12 + (hoy.month - int(mes))

@@ -5,6 +5,27 @@ El título de cada entrada es PÚBLICO (aparece en el portfolio en español); el
 
 ---
 
+## 05/12/2026 — Video de ejemplo por idioma en la página de un proyecto
+
+**Cambios**
+- Campo `video` opcional en `PORTFOLIO.md` y en proyectos sin repo (`archivo`, `poster`, `archivo_en`,
+  `poster_en`, `descripcion`, `descripcion_en`): el video de español en `/es/` y el de inglés en `/en/` (sin versión
+  en inglés, `/en/` usa el de español). En los extras, los archivos van en `videos/`. En repos privados no se publica
+  (aviso), porque no pasa por la aprobación por hash.
+- `scripts/preparar_video.py` (local, con ffmpeg): recodifica a H.264 liviano para web (lado corto 720 px,
+  `faststart`), saca todos los metadatos (incluido el comentario del editor y la etiqueta del encoder) y genera el
+  póster en WebP. El Action no recodifica: `portfolio/videos.py` valida (caja `ftyp`, ≤ 8 MB), reprocesa el póster sin
+  metadatos y copia a `public/proyectos/<slug>-<idioma>.mp4` solo si cambió. La limpieza de huérfanos cubre los MP4.
+- Front: `VideoProyecto` (con `preload="none"`, póster y descripción como epígrafe) en el lugar de la portada de
+  la página del proyecto; oculto en el CV impreso. Esquemas de entrada y salida con el video opcional.
+- Videos de muestra (pedido y aprobación de Ilán, con el nombre del canal visible): español 2,4 MB y 45 s;
+  inglés 1,7 MB y 31 s.
+- Tests nuevos de video (validación, inglés de respaldo, sin reescrituras, limpieza, normalización): `pytest`
+  146 OK. Probado en local con Chromium y los headers de producción: cada idioma reproduce su video, sin errores
+  de la CSP.
+
+---
+
 ## 05/12/2026 — Headers de seguridad en todo el sitio
 
 **Cambios**

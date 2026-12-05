@@ -62,6 +62,7 @@
   .grilla-proyectos,
   .placeholder,
   img,
+  .video-proyecto,
   .seccion--contacto,
   a[href='#contenido'] {
     display: none !important;

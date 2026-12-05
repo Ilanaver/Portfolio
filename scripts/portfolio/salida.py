@@ -128,6 +128,7 @@ def armar_proyecto(fuente, catalogo):
         "servicios": servicios,
         "links": links_de_salida(datos["links"], fuente.get("url_repo"), fuente["es_privado"]),
         "imagen": fuente.get("imagen"),
+        "video": fuente.get("video"),
         "idea_original": {"es": datos["idea_original"]["es"], "en": datos["idea_original"]["en"]},
         "resultado": {"es": datos["resultado"]["es"], "en": datos["resultado"]["en"]},
         "hitos": hitos_de_salida(datos["hitos"]),
@@ -276,24 +277,29 @@ def ordenar(proyectos):
 
 
 def archivos_referenciados(proyectos):
+    """Nombres de archivo de public/proyectos/ que usa algún proyecto (capturas, videos y pósters)."""
     nombres = set()
     for proyecto in proyectos:
         imagen = proyecto.get("imagen")
-        if not imagen:
-            continue
+        video = proyecto.get("video")
         for idioma in ("es", "en"):
-            for ruta in imagen["archivos"][idioma].values():
-                nombres.add(ruta.rsplit("/", 1)[-1])
+            if imagen:
+                for ruta in imagen["archivos"][idioma].values():
+                    nombres.add(ruta.rsplit("/", 1)[-1])
+            if video:
+                nombres.add(video[idioma]["mp4"].rsplit("/", 1)[-1])
+                nombres.add(video[idioma]["poster"].rsplit("/", 1)[-1])
     return nombres
 
 
 def limpiar_imagenes(proyectos, carpeta=CARPETA_IMAGENES):
-    """Borra de public/proyectos/ los WebP que ningún proyecto usa (proyecto quitado, slug cambiado…)."""
+    """Borra de public/proyectos/ los WebP y MP4 que ningún proyecto usa (proyecto quitado, slug cambiado…)."""
     if not carpeta.exists():
         return []
     usados = archivos_referenciados(proyectos)
     borrados = []
-    for ruta in sorted(carpeta.glob("*.webp")):
+    archivos = list(carpeta.glob("*.webp")) + list(carpeta.glob("*.mp4"))
+    for ruta in sorted(archivos):
         if ruta.name not in usados:
             ruta.unlink()
             borrados.append(ruta.name)

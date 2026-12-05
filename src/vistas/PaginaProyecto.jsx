@@ -3,6 +3,7 @@ import { nombreDe } from '../lib/textos.js'
 import { ENLACE_EXTERNO, rutaInicio } from '../lib/url.js'
 import Encabezado from '../componentes/Encabezado.jsx'
 import ImagenProyecto from '../componentes/ImagenProyecto.jsx'
+import VideoProyecto from '../componentes/VideoProyecto.jsx'
 import IndicadorEstado from '../componentes/IndicadorEstado.jsx'
 import LineaDeTiempo from '../componentes/LineaDeTiempo.jsx'
 import { FichaTecnica } from '../componentes/TarjetaProyecto.jsx'
@@ -59,7 +60,9 @@ export default function PaginaProyecto({ perfil, proyecto }) {
               </a>
             </p>
             <div className="grid gap-6 pt-2 md:grid-cols-[1.15fr_1fr]">
-              {proyecto.links.demo ? (
+              {proyecto.video ? (
+                <VideoProyecto video={proyecto.video} nombre={nombreDe(proyecto, idioma)} />
+              ) : proyecto.links.demo ? (
                 <a
                   href={proyecto.links.demo}
                   {...ENLACE_EXTERNO}

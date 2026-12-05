@@ -111,7 +111,8 @@
     "sin_linea_de_tiempo": "No milestones yet.",
     "no_encontrado": "I couldn't find this project.",
     "ir_al_inicio": "Go to the home page",
-    "abrir_sitio": "Open {nombre}'s site (external, opens in a new tab)"
+    "abrir_sitio": "Open {nombre}'s site (external, opens in a new tab)",
+    "video_aria": "Sample video from {nombre}"
   },
   "problemas": {
     "intro": "Real problems that came up in my projects: what happened, why, and how I fixed it.",
