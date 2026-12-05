@@ -37,6 +37,9 @@ SQL Server: { categoria: datos, alias: [sqlserver, mssql] }
 Cloudflare KV: { categoria: datos, alias: [workers kv, kv] }
 Yahoo Finance: { categoria: datos, alias: [yfinance] }
 pandas: { categoria: datos, alias: [] }
+NumPy: { categoria: datos, alias: [] }
+SciPy: { categoria: datos, alias: [] }
+matplotlib: { categoria: datos, alias: [] }
 Google Sheets: { categoria: datos, alias: [sheets] }
 Notion: { categoria: datos, alias: [] }
 

@@ -5,6 +5,19 @@ El título de cada entrada es PÚBLICO (aparece en el portfolio en español); el
 
 ---
 
+## 05/12/2026 — Simulador del Mundial 2026 como proyecto sin repo
+
+**Cambios**
+- `config/proyectos_extra/simulador-mundial-2026.md` (aprobado por Ilán): proyecto local terminado (jun 2026),
+  sin demo ni repo, con descripción, idea original, resultado e hitos en español e inglés. Fechas de los hitos según
+  las fechas de los archivos (el proyecto no tiene historial de git).
+- Imagen en `config/proyectos_extra/imagenes/`: composición 16:10 de dos gráficos del propio proyecto (probabilidad
+  de ser campeón y curva de calibración), sin metadatos, aprobada por Ilán antes del commit.
+- `config/etiquetas.yml`: NumPy, SciPy y matplotlib (datos).
+- `pytest`: 138 OK. `validar_datos.py` OK.
+
+---
+
 ## 05/12/2026 — Links externos en pestaña nueva, nombre del CV descargado y primer año de UCEMA
 
 **Cambios**
