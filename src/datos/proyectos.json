@@ -312,6 +312,10 @@
       "bitacora": [
         {
           "fecha": "2026-12-05",
+          "titulo": "Redirección de la dirección vieja corregida para todas las páginas"
+        },
+        {
+          "fecha": "2026-12-05",
           "titulo": "El sitio pasa a ilan.averbuch.com.ar y la dirección vieja redirige"
         },
         {
@@ -345,10 +349,6 @@
         {
           "fecha": "2026-11-20",
           "titulo": "Cierre de la Fase 3: seis proyectos publicados y regla global del portfolio"
-        },
-        {
-          "fecha": "2026-11-20",
-          "titulo": "Proyectos terminados muestran su fecha de fin como última actividad"
         }
       ],
       "clave": "pub-1ddb2727",
