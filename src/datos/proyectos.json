@@ -312,6 +312,10 @@
       "bitacora": [
         {
           "fecha": "2026-12-05",
+          "titulo": "El sitio pasa a ilan.averbuch.com.ar y la dirección vieja redirige"
+        },
+        {
+          "fecha": "2026-12-05",
           "titulo": "Dirección propia del sitio: ilan.averbuch.com.ar"
         },
         {
@@ -345,10 +349,6 @@
         {
           "fecha": "2026-11-20",
           "titulo": "Proyectos terminados muestran su fecha de fin como última actividad"
-        },
-        {
-          "fecha": "2026-11-20",
-          "titulo": "Money Minds y videos verticales publicados en el sitio"
         }
       ],
       "clave": "pub-1ddb2727",
