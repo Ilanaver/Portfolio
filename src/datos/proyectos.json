@@ -312,6 +312,10 @@
       "bitacora": [
         {
           "fecha": "2026-12-05",
+          "titulo": "Headers de seguridad en todo el sitio"
+        },
+        {
+          "fecha": "2026-12-05",
           "titulo": "Simulador del Mundial: aciertos del pronóstico previo y durante el torneo"
         },
         {
@@ -345,10 +349,6 @@
         {
           "fecha": "2026-12-03",
           "titulo": "Capturas de tres proyectos publicadas y log del commit del bot sin nombres de archivos"
-        },
-        {
-          "fecha": "2026-12-03",
-          "titulo": "Contacto en el encabezado, estudios del CV y botón \"Ver página\""
         }
       ],
       "clave": "pub-1ddb2727",
