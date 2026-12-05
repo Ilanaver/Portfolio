@@ -50,5 +50,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:ruta*",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfolio-eight-blond-udezm8x9wj.vercel.app"
+        }
+      ],
+      "destination": "https://ilan.averbuch.com.ar/:ruta*",
+      "permanent": true
+    }
   ]
 }

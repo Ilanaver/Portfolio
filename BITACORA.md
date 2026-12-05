@@ -5,6 +5,19 @@ El título de cada entrada es PÚBLICO (aparece en el portfolio en español); el
 
 ---
 
+## 05/12/2026 — El sitio pasa a ilan.averbuch.com.ar y la dirección vieja redirige
+
+**Cambios**
+- CNAME `ilan` cargado en el DNS del dominio familiar (con OK del titular). Vercel lo dio por bien configurado,
+  pero no emitía el certificado (handshake TLS cortado con `curl` y OpenSSL después de más de 10 minutos, con HTTP
+  respondiendo 200 y sin CAA que lo bloquee). Se pidió el certificado a mano por la API de Vercel
+  (`cert_fKHkFOwrm7TYuJAgaGZn4QFx`, renovación automática) y `https://ilan.averbuch.com.ar/es/` pasó a 200.
+- Push de `ce57f4c` (URL de producción nueva).
+- `vercel.json`: redirección permanente (308) de todo pedido con host `portfolio-eight-blond-udezm8x9wj.vercel.app`
+  a la misma ruta en `https://ilan.averbuch.com.ar`, para que los links ya compartidos sigan andando.
+
+---
+
 ## 05/12/2026 — Dirección propia del sitio: ilan.averbuch.com.ar
 
 **Cambios**
