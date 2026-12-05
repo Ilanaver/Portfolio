@@ -311,6 +311,10 @@
     {
       "bitacora": [
         {
+          "fecha": "2026-12-05",
+          "titulo": "Links externos en pestaña nueva, nombre del CV descargado y primer año de UCEMA"
+        },
+        {
           "fecha": "2026-12-03",
           "titulo": "LinkedIn en el encabezado y en el CV impreso"
         },
@@ -345,10 +349,6 @@
         {
           "fecha": "2026-11-19",
           "titulo": "Primeros tres proyectos leídos de sus repos y semilla eliminada"
-        },
-        {
-          "fecha": "2026-11-18",
-          "titulo": "Checkpoint 2 aprobado y hito de la actualización automática"
         }
       ],
       "clave": "pub-1ddb2727",
