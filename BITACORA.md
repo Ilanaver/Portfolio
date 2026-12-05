@@ -5,6 +5,20 @@ El título de cada entrada es PÚBLICO (aparece en el portfolio en español); el
 
 ---
 
+## 05/12/2026 — Dirección propia del sitio: ilan.averbuch.com.ar
+
+**Cambios**
+- Dominio `ilan.averbuch.com.ar` agregado al proyecto de Vercel (pedido de Ilán; gratis, subdominio del dominio
+  familiar). Vercel lo da por verificado; falta el registro CNAME en el DNS del dominio.
+- `URL_PRODUCCION` (`plugins/meta-comun.js`) pasa a `https://ilan.averbuch.com.ar`: canonical, hreflang, Open Graph
+  y la URL del CV impreso. También el link de la demo en `PORTFOLIO.md`, el README y la URL en el `CLAUDE.md`
+  global de Ilán. Build: canonical `https://ilan.averbuch.com.ar/es/`. `pytest`: 138 OK.
+
+**Pendiente**
+- CNAME en el DNS; después, push y redirección de la URL `*.vercel.app` vieja a la nueva.
+
+---
+
 ## 05/12/2026 — Simulador del Mundial 2026 como proyecto sin repo
 
 **Cambios**

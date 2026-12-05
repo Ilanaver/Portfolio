@@ -6,7 +6,7 @@ import { resolve } from 'node:path'
 export const RAIZ = resolve(import.meta.dirname, '..')
 
 // Dominio de producción en Vercel. Si algún día hay dominio propio, se cambia acá (en el mismo commit).
-export const URL_PRODUCCION = 'https://portfolio-eight-blond-udezm8x9wj.vercel.app'
+export const URL_PRODUCCION = 'https://ilan.averbuch.com.ar'
 
 // URL pública del sitio para canonical, hreflang y Open Graph (y la URL que muestra el CV impreso).
 // Es la misma en local, en previews y en producción: los links canónicos siempre apuntan al sitio publicado.

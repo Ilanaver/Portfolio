@@ -17,7 +17,7 @@ tecnologias: [React, Vite, Tailwind, JavaScript, Python, Playwright, pytest]
 servicios: [GitHub Actions, Vercel, Telegram]
 links:
   # La demo es el propio sitio: el Action saca la captura automática en ES y EN (repo público).
-  demo: https://portfolio-eight-blond-udezm8x9wj.vercel.app/
+  demo: https://ilan.averbuch.com.ar/
   repo: auto
   otros: []
 bitacora:
