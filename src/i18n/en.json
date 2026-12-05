@@ -111,7 +111,7 @@
     "sin_linea_de_tiempo": "No milestones yet.",
     "no_encontrado": "I couldn't find this project.",
     "ir_al_inicio": "Go to the home page",
-    "abrir_sitio": "Open {nombre}'s site (external)"
+    "abrir_sitio": "Open {nombre}'s site (external, opens in a new tab)"
   },
   "problemas": {
     "intro": "Real problems that came up in my projects: what happened, why, and how I fixed it.",
@@ -129,5 +129,8 @@
     "proyectos_destacados": "Featured projects",
     "otros_proyectos": "Other projects",
     "problemas_recientes": "Problems I solved (recent)"
+  },
+  "enlaces": {
+    "pestana_nueva": " (opens in a new tab)"
   }
 }

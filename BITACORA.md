@@ -5,6 +5,33 @@ El título de cada entrada es PÚBLICO (aparece en el portfolio en español); el
 
 ---
 
+## 05/12/2026 — Links externos en pestaña nueva, nombre del CV descargado y primer año de UCEMA
+
+**Cambios**
+- Links externos (GitHub, LinkedIn, demos / "Ver página", repos, links adicionales y la portada con link) con
+  `target="_blank" rel="noopener noreferrer"` desde un helper único (`ENLACE_EXTERNO`), con aviso "se abre en una
+  pestaña nueva" para lectores de pantalla. Los internos y el `mailto:` siguen en la misma ventana.
+- UCEMA (`config/perfil.yml`): "Primer año aprobado · Promedio: 9,00" / "First year completed · GPA: 9.0/10".
+
+**Problema**
+- El CV se seguía guardando como `cv-es.pdf` / `cv-en.pdf` aunque el botón tenía `download` con el nombre nuevo.
+  Reproducido en producción con Chromium (Playwright): nombre sugerido `cv-es.pdf` y `cv-en.pdf`.
+
+**Causa**
+- Vercel responde los PDF con `Content-Disposition: inline; filename="cv-es.pdf"`, y Chrome usa el nombre de ese
+  header antes que el del atributo `download`.
+
+**Arreglo**
+- `vercel.json`: `Content-Disposition` propio para cada PDF (`inline; filename="CV-Ilan-Averbuch.pdf"` e
+  `inline; filename="Ilan-Averbuch-CV.pdf"`): se sigue viendo en el navegador y se guarda con el nombre nuevo.
+  Probado con un servidor local que imita los headers de Vercel: Chromium baja `CV-Ilan-Averbuch.pdf` e
+  `Ilan-Averbuch-CV.pdf`. `pytest`: 138 OK.
+
+**Pendiente**
+- Confirmar en producción, después del push, que Vercel aplica el header nuevo.
+
+---
+
 ## 03/12/2026 — LinkedIn en el encabezado y en el CV impreso
 
 **Cambios**

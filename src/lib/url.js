@@ -1,5 +1,9 @@
 // Rutas, anclas por idioma y cambio de idioma conservando ?filtros y #ancla.
 
+// Atributos de todo link externo (GitHub, LinkedIn, demos, repos, otros): pestaña nueva, sin opener ni referrer.
+// Los internos y los mailto: no los usan.
+export const ENLACE_EXTERNO = { target: '_blank', rel: 'noopener noreferrer' }
+
 // Ids de las secciones del inicio en cada idioma.
 const ANCLAS = {
   sobre_mi: { es: 'sobre-mi', en: 'about' },

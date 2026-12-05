@@ -1,6 +1,6 @@
 import { useIdioma } from '../i18n/index.js'
 import { nombreDe } from '../lib/textos.js'
-import { rutaInicio } from '../lib/url.js'
+import { ENLACE_EXTERNO, rutaInicio } from '../lib/url.js'
 import Encabezado from '../componentes/Encabezado.jsx'
 import ImagenProyecto from '../componentes/ImagenProyecto.jsx'
 import IndicadorEstado from '../componentes/IndicadorEstado.jsx'
@@ -62,7 +62,7 @@ export default function PaginaProyecto({ perfil, proyecto }) {
               {proyecto.links.demo ? (
                 <a
                   href={proyecto.links.demo}
-                  rel="noopener"
+                  {...ENLACE_EXTERNO}
                   aria-label={t('proyecto.abrir_sitio', { nombre: nombreDe(proyecto, idioma) })}
                   className="portada-con-link block self-start hover:opacity-90"
                 >

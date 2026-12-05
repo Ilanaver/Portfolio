@@ -1,5 +1,5 @@
 import { useIdioma } from '../i18n/index.js'
-import { anclaDe, rutaInicio, urlVisible } from '../lib/url.js'
+import { ENLACE_EXTERNO, anclaDe, rutaInicio, urlVisible } from '../lib/url.js'
 import BotonCV from './BotonCV.jsx'
 import SelectorIdioma from './SelectorIdioma.jsx'
 import { TextoIdioma } from './MarcaSoloEspanol.jsx'
@@ -20,13 +20,14 @@ function EnlacesContacto({ perfil }) {
     <ul aria-label={t('encabezado.enlaces')} className="enlaces-contacto flex flex-wrap gap-x-5 gap-y-1 p-0 text-sm">
       {enlaces.map((enlace) => (
         <li key={enlace.clave} className="list-none">
-          <a href={enlace.url} className="inline-flex min-h-tactil items-center">
+          <a href={enlace.url} {...(enlace.siempreVisible ? {} : ENLACE_EXTERNO)} className="inline-flex min-h-tactil items-center">
             {enlace.siempreVisible ? (
               <span aria-label={t('encabezado.' + enlace.clave) + ': ' + enlace.visible}>{enlace.visible}</span>
             ) : (
               <>
                 <span className="solo-pantalla">{t('encabezado.' + enlace.clave)}</span>
                 <span className="solo-impresion">{enlace.visible}</span>
+                <span className="sr-only">{t('enlaces.pestana_nueva')}</span>
               </>
             )}
           </a>

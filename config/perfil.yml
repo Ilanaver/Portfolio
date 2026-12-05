@@ -34,8 +34,8 @@ estudios:
     inicio: "2026-03"
     fin: null
     detalle:
-      es: 1er año, en curso
-      en: 1st year, in progress
+      es: "Primer año aprobado · Promedio: 9,00"
+      en: "First year completed · GPA: 9.0/10"
   # Mismos nombres, fechas y redacción que el CV en PDF de cada idioma (config/cv/).
   - titulo:
       es: Tech Track

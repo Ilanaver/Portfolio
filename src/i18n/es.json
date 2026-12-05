@@ -111,7 +111,7 @@
     "sin_linea_de_tiempo": "Todavía no hay hitos cargados.",
     "no_encontrado": "No encontré este proyecto.",
     "ir_al_inicio": "Ir al inicio",
-    "abrir_sitio": "Abrir la página de {nombre} (sitio externo)"
+    "abrir_sitio": "Abrir la página de {nombre} (sitio externo, se abre en una pestaña nueva)"
   },
   "problemas": {
     "intro": "Problemas reales que aparecieron en mis proyectos: qué pasó, por qué y cómo lo arreglé.",
@@ -129,5 +129,8 @@
     "proyectos_destacados": "Proyectos destacados",
     "otros_proyectos": "Otros proyectos",
     "problemas_recientes": "Problemas que resolví (recientes)"
+  },
+  "enlaces": {
+    "pestana_nueva": " (se abre en una pestaña nueva)"
   }
 }

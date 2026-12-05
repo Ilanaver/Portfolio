@@ -1,7 +1,7 @@
 import { useIdioma } from '../i18n/index.js'
 import { formatearMes, formatearPeriodo } from '../lib/fechas.js'
 import { nombreDe } from '../lib/textos.js'
-import { rutaProyecto } from '../lib/url.js'
+import { ENLACE_EXTERNO, rutaProyecto } from '../lib/url.js'
 import Etiqueta from './Etiqueta.jsx'
 import ImagenProyecto from './ImagenProyecto.jsx'
 import IndicadorEstado from './IndicadorEstado.jsx'
@@ -38,8 +38,9 @@ export function LinksProyecto({ proyecto, className = '' }) {
     <ul className={'relative z-10 flex flex-wrap gap-x-4 p-0 ' + className}>
       {enlaces.map((enlace) => (
         <li key={enlace.clave} className="list-none">
-          <a href={enlace.url} className="inline-flex min-h-tactil items-center text-sm" rel="noopener">
+          <a href={enlace.url} {...ENLACE_EXTERNO} className="inline-flex min-h-tactil items-center text-sm">
             {enlace.texto}
+            <span className="sr-only">{t('enlaces.pestana_nueva')}</span>
           </a>
         </li>
       ))}
