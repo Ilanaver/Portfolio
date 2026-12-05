@@ -53,14 +53,14 @@
   ],
   "redirects": [
     {
-      "source": "/:ruta*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "portfolio-eight-blond-udezm8x9wj.vercel.app"
         }
       ],
-      "destination": "https://ilan.averbuch.com.ar/:ruta*",
+      "destination": "https://ilan.averbuch.com.ar/$1",
       "permanent": true
     }
   ]

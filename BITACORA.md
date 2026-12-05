@@ -5,6 +5,21 @@ El título de cada entrada es PÚBLICO (aparece en el portfolio en español); el
 
 ---
 
+## 05/12/2026 — Redirección de la dirección vieja corregida para todas las páginas
+
+**Problema**
+- Después del deploy, en la dirección `*.vercel.app` vieja solo redirigían los PDF del CV (308); `/` y las páginas
+  (`/es/`, `/es/p/ibit/`) seguían respondiendo 200.
+
+**Causa**
+- La regla usaba `/:ruta*`, que no coincide con rutas que terminan en `/`. Todas las páginas del sitio terminan
+  así (`trailingSlash: true`); los PDF no, por eso esos sí redirigían.
+
+**Arreglo**
+- `vercel.json`: `source` `/(.*)` y `destination` `https://ilan.averbuch.com.ar/$1`, con la misma condición de host.
+
+---
+
 ## 05/12/2026 — El sitio pasa a ilan.averbuch.com.ar y la dirección vieja redirige
 
 **Cambios**
