@@ -5,6 +5,16 @@ El título de cada entrada es PÚBLICO (aparece en el portfolio en español); el
 
 ---
 
+## 06/12/2026 — Imagen en la tarjeta de los videos verticales y voz del video en español corregida
+
+**Cambios**
+- `config/proyectos_extra/imagenes/videos-faceless.png`: composición 16:10 de tres cuadros de los videos de ejemplo
+  (sin metadatos) para la tarjeta del inicio, como el resto de los proyectos; la página del proyecto sigue mostrando
+  el video. Texto alternativo en ES y EN.
+- Descripción del video en español corregida (aviso de Ilán): la voz es generada, no grabada.
+
+---
+
 ## 05/12/2026 — Video de ejemplo por idioma en la página de un proyecto
 
 **Cambios**
