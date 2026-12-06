@@ -20,6 +20,11 @@
             "tipo": "hito"
           },
           {
+            "fecha": "2026-12-05",
+            "texto": "Approximate historical statistics for the whole universe, with their limits (survivorship bias, rounding) shown up front.",
+            "tipo": "hito"
+          },
+          {
             "fecha": "2026-11-10",
             "texto": "Weekly estimates stuck at 0 → Yahoo rate limit → backoff and retries: up to 2,100.",
             "tipo": "arreglo"
@@ -49,6 +54,11 @@
           {
             "fecha": "2026-12-05",
             "texto": "Pantalla de CEDEARs: los que se pueden comprar en Argentina, con el veredicto de su acción original.",
+            "tipo": "hito"
+          },
+          {
+            "fecha": "2026-12-05",
+            "texto": "Estadísticas históricas aproximadas de todo el universo, con sus límites (sesgo de supervivencia, redondeo) a la vista.",
             "tipo": "hito"
           },
           {
@@ -166,7 +176,8 @@
           "nombre": "pytest"
         }
       ],
-      "ultima_actividad": "2026-12"
+      "ultima_actividad": "2026-12",
+      "video": null
     },
     {
       "bitacora": [],
@@ -316,10 +327,15 @@
           "nombre": "Recharts"
         }
       ],
-      "ultima_actividad": "2026-12"
+      "ultima_actividad": "2026-12",
+      "video": null
     },
     {
       "bitacora": [
+        {
+          "fecha": "2026-12-05",
+          "titulo": "Video de ejemplo por idioma en la página de un proyecto"
+        },
         {
           "fecha": "2026-12-05",
           "titulo": "Headers de seguridad en todo el sitio"
@@ -355,10 +371,6 @@
         {
           "fecha": "2026-12-03",
           "titulo": "LinkedIn en el encabezado y en el CV impreso"
-        },
-        {
-          "fecha": "2026-12-03",
-          "titulo": "Capturas de tres proyectos publicadas y log del commit del bot sin nombres de archivos"
         }
       ],
       "clave": "pub-1ddb2727",
@@ -488,7 +500,8 @@
           "nombre": "pytest"
         }
       ],
-      "ultima_actividad": "2026-12"
+      "ultima_actividad": "2026-12",
+      "video": null
     },
     {
       "bitacora": [],
@@ -630,7 +643,8 @@
           "nombre": "Python"
         }
       ],
-      "ultima_actividad": "2026-12"
+      "ultima_actividad": "2026-12",
+      "video": null
     },
     {
       "bitacora": [],
@@ -770,7 +784,25 @@
           "nombre": "pytest"
         }
       ],
-      "ultima_actividad": "2026-11"
+      "ultima_actividad": "2026-11",
+      "video": {
+        "descripcion": {
+          "en": "Sample Short in English with a generated voice: sourced script, synced captions and animation made by the pipeline.",
+          "es": "Short de ejemplo en español, narrado con mi voz: guion con fuentes, subtítulos sincronizados y animación hechos por el pipeline."
+        },
+        "en": {
+          "alto": 1280,
+          "ancho": 720,
+          "mp4": "/proyectos/videos-faceless-en.mp4",
+          "poster": "/proyectos/videos-faceless-en-poster.webp"
+        },
+        "es": {
+          "alto": 1280,
+          "ancho": 720,
+          "mp4": "/proyectos/videos-faceless-es.mp4",
+          "poster": "/proyectos/videos-faceless-es-poster.webp"
+        }
+      }
     },
     {
       "bitacora": [],
@@ -927,7 +959,8 @@
           "nombre": "pytest"
         }
       ],
-      "ultima_actividad": "2026-07"
+      "ultima_actividad": "2026-07",
+      "video": null
     },
     {
       "bitacora": [],
@@ -1095,7 +1128,8 @@
           "nombre": "SQL"
         }
       ],
-      "ultima_actividad": "2025-04"
+      "ultima_actividad": "2025-04",
+      "video": null
     }
   ],
   "version": 1
