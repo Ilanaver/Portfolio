@@ -15,6 +15,11 @@
       "hitos": {
         "en": [
           {
+            "fecha": "2026-12-09",
+            "texto": "Public landing page with plans, a walkthrough video and a contact form (Turnstile, D1 and a Telegram alert).",
+            "tipo": "hito"
+          },
+          {
             "fecha": "2026-12-05",
             "texto": "CEDEARs page: the ones you can buy in Argentina, each with the verdict of its underlying US stock.",
             "tipo": "hito"
@@ -51,6 +56,11 @@
           }
         ],
         "es": [
+          {
+            "fecha": "2026-12-09",
+            "texto": "Landing pública con planes, video del recorrido y formulario de consultas (Turnstile, D1 y aviso por Telegram).",
+            "tipo": "hito"
+          },
           {
             "fecha": "2026-12-05",
             "texto": "Pantalla de CEDEARs: los que se pueden comprar en Argentina, con el veredicto de su acción original.",
@@ -112,7 +122,7 @@
         "origen": "manual"
       },
       "links": {
-        "demo": null,
+        "demo": "https://dca-scanner.pages.dev",
         "otros": [],
         "repo": null,
         "tipo_demo": "demo"
@@ -123,8 +133,8 @@
       },
       "origen": "repo",
       "resultado": {
-        "en": "It became a daily scanner of ~3,400 tickers with monthly and weekly verdicts, per-user watchlists, Telegram messages and a dashboard. The hardest problem was the window in which Yahoo republishes the daily candle: it forced a redesign of the schedule and the run checks. It's a private tool, so there is no public link.",
-        "es": "Pasó a ser un scanner diario de ~3.400 tickers con veredictos mensual y semanal, usuarios con watchlist propia, mensajes por Telegram y un dashboard. El mayor problema fue la ventana en la que Yahoo republica la vela diaria: obligó a rediseñar los horarios y los controles de la corrida. Es una herramienta privada: no tiene link público."
+        "en": "It became a daily scanner of ~3,400 tickers with monthly and weekly verdicts, per-user watchlists, Telegram messages and a dashboard. The hardest problem was the window in which Yahoo republishes the daily candle: it forced a redesign of the schedule and the run checks. The dashboard is private; since December it has a public landing page with a contact form.",
+        "es": "Pasó a ser un scanner diario de ~3.400 tickers con veredictos mensual y semanal, usuarios con watchlist propia, mensajes por Telegram y un dashboard. El mayor problema fue la ventana en la que Yahoo republica la vela diaria: obligó a rediseñar los horarios y los controles de la corrida. El dashboard es privado; desde diciembre tiene una landing pública con un formulario de consultas."
       },
       "servicios": [
         {
@@ -142,6 +152,14 @@
         {
           "categoria": "datos",
           "nombre": "Cloudflare KV"
+        },
+        {
+          "categoria": null,
+          "nombre": "Cloudflare D1"
+        },
+        {
+          "categoria": null,
+          "nombre": "Cloudflare Turnstile"
         },
         {
           "categoria": "mensajeria",
